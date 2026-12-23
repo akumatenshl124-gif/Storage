@@ -29,7 +29,7 @@
     .btn-outline:hover { background:rgba(255,255,255,.17); }
     .btn-quiet { background:#eaf2f3;color:#274e59; }
     .btn-quiet:hover { background:#dceced; }
-    .stats { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-top:-43px;position:relative;z-index:2; }
+    .stats { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:-43px;position:relative;z-index:2; }
     .stat { background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 25px;box-shadow:var(--shadow); }
     .stat-label { margin:0;font-size:13px;color:var(--muted);font-weight:650; }
     .stat-value { font-size:36px;letter-spacing:-.04em;line-height:1.2;font-weight:800;margin:7px 0 0;font-variant-numeric:tabular-nums; }
@@ -119,13 +119,12 @@
   <main class="wrap">
     <section class="stats" aria-label="Tổng quan kho linh kiện">
       <div class="stat"><p class="stat-label">Loại linh kiện</p><p id="statKinds" class="stat-value">0</p><p class="stat-note">Mỗi mã / biến thể một mục</p></div>
-      <div class="stat"><p class="stat-label">SL tồn đã xác nhận</p><p id="statQuantity" class="stat-value">0</p><p class="stat-note">Chỉ cộng mục đã kiểm kê</p></div>
-      <div class="stat"><p class="stat-label">Chưa kiểm kê</p><p id="statReference" class="stat-value">0</p><p class="stat-note">SL mặc định 1, không tính tồn thực</p></div>
+      <div class="stat"><p class="stat-label">Tổng số lượng</p><p id="statQuantity" class="stat-value">0</p><p class="stat-note">Cộng số lượng của tất cả linh kiện</p></div>
       <div class="stat"><p class="stat-label">Danh mục có dữ liệu</p><p id="statCategories" class="stat-value">0</p><p class="stat-note" id="statCategoriesNote">Trong 9 nhóm mặc định</p></div>
     </section>
     <div id="notice" class="notice" role="status" aria-live="polite"></div>
     <h2 class="section-title">Danh sách linh kiện</h2>
-    <p style="margin:-12px 0 17px;font-size:13px;color:#546c7a">Mẫu điện trở và tụ vừa bổ sung là <strong>danh mục tham khảo</strong>, số lượng mặc định 1 để dễ nhập liệu nhưng <strong>chưa tính vào tồn kho thực</strong>. Nhấn “Đã kiểm kê, có hàng” trên mỗi thẻ sau khi xác nhận. Datasheet liên kết là của <strong>dòng sản phẩm tham chiếu</strong>, không mặc định chính là mã đang sở hữu.</p>
+    <p style="margin:-12px 0 17px;font-size:13px;color:#546c7a">Số lượng có thể chỉnh trực tiếp trên mỗi thẻ. Datasheet của các mẫu tham khảo cần đối chiếu với mã linh kiện thực tế.</p>
     <div class="work-area">
       <section class="panel" aria-label="Tra cứu linh kiện">
         <label for="searchInput" class="field-label" style="display:block;margin:0 0 7px">Tìm linh kiện</label>
@@ -139,7 +138,7 @@
         <div id="breakdown" class="breakdown"></div>
         <div class="side-info">
           <p><strong>Quy tắc dữ liệu:</strong> Mỗi mã chỉ có một bản ghi; khi trùng mã sẽ cập nhật, không nhân đôi.</p>
-          <p><strong>Lưu tồn kho:</strong> Tự động lưu số lượng và trạng thái “đã kiểm kê” trong trình duyệt. Số lượng của mẫu tham khảo mặc định 1, chưa tính vào tồn thực.</p>
+          <p><strong>Lưu tồn kho:</strong> Tự động lưu số lượng trong trình duyệt.</p>
           <p><strong>Sao lưu an toàn:</strong> Nhấn “Xuất HTML mới nhất” để đóng gói toàn bộ dữ liệu và số lượng vào chính file HTML mới.</p>
         </div>
       </aside>
@@ -187,9 +186,8 @@
     "datasheetSearch": "GBJ2510 Diodes Incorporated DS21221 bridge rectifier datasheet",
     "example": "NGUỒN VÍ DỤ: biến áp CÁCH LY 12 VAC / 1 A\n(không nối trực tiếp 220 VAC vào mạch thực nghiệm)\n\n   Thứ cấp 12 VAC         GBJ2510\n      dây A ───────────────┐  ┌───────────┐\n                          └──┤ ~       + ├─────┬─────────────┐ +DC\n      dây B ─────────────────┤ ~       - ├──┐  │             │\n                             └───────────┘  │  │+           [R1]\n                                            │ [C1]        220 Ω / 2 W\n                                            │  │-           │\n                                            └──┴─────────────┘ 0V\n\nC1 = 1000 µF / 25 V, tụ hóa, cực (+) nối +DC,\ncực (-) nối 0V; R1 là tải thử.\n\nĐường dẫn dòng ở mỗi nửa chu kỳ:\n  A dương so với B: A → diode cầu → +DC → R1 → -DC → B\n  B dương so với A: B → diode cầu → +DC → R1 → -DC → A",
     "exampleExplain": "Nguồn vào lấy từ thứ cấp biến áp cách ly 12 VAC (RMS). Qua cầu diode, tụ C1 nạp gần điện áp đỉnh: 12×√2 − 2×VF ≈ 15–16 VDC khi tải nhẹ, KHÔNG phải 12 VDC ổn định. 2 diode dẫn trên mỗi nửa chu kỳ. C1 = 1000 µF/25 V giảm nhấp nhô 100 Hz; R1 = 220 Ω/2 W cho tải khoảng 65–75 mA, công suất xấp xỉ 1.1 W. Công thức ước lượng ΔV≈I/(100×C) ở lưới 50 Hz, ví dụ ≈0.7 Vpp. Tụ vẫn còn điện sau ngắt nguồn: cần xả an toàn. Ví dụ chỉ dành cho nguồn AC điện áp thấp đã cách ly.",
-    "qty": 1,
-    "stockStatus": "verified"
-  },
+    "qty": 1
+},
   {
     "id": "r0805-0r",
     "code": "R0805-0R",
@@ -204,9 +202,8 @@
     "datasheetSearch": "Vishay D12 CRCW0805 0 Ω 1% datasheet",
     "example": "GPIO1 ─────[ R = 0 Ω, 0805 ]───── GPIO2\n            (liên kết PCB tùy chọn)",
     "exampleExplain": "Gắn R tạo kết nối; tháo R để ngắt đường mạch khi kiểm tra hoặc thay cấu hình. Không dùng chân GPIO nối đối kháng nhau.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "r0805-10r",
     "code": "R0805-10R",
@@ -221,9 +218,8 @@
     "datasheetSearch": "Vishay D12 CRCW0805 10 Ω 1% datasheet",
     "example": "GPIO_OUT 3.3 V ───[ R = 10 Ω, 0805 ]─── GPIO_IN\n                                     (cùng GND)",
     "exampleExplain": "R nối tiếp tạo điện trở nguồn, giúp làm dịu xung cạnh cao và hạn một phần dòng đột biến; lựa chọn qua kiểm tra dạng sóng. Không nối hai GPIO đang xuất mức ngược nhau.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "r0805-22r",
     "code": "R0805-22R",
@@ -238,9 +234,8 @@
     "datasheetSearch": "Vishay D12 CRCW0805 22 Ω 1% datasheet",
     "example": "GPIO_OUT 3.3 V ───[ R = 22 Ω, 0805 ]─── GPIO_IN\n                                     (cùng GND)",
     "exampleExplain": "R nối tiếp tạo điện trở nguồn, giúp làm dịu xung cạnh cao và hạn một phần dòng đột biến; lựa chọn qua kiểm tra dạng sóng. Không nối hai GPIO đang xuất mức ngược nhau.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "r0805-47r",
     "code": "R0805-47R",
@@ -255,9 +250,8 @@
     "datasheetSearch": "Vishay D12 CRCW0805 47 Ω 1% datasheet",
     "example": "GPIO_OUT 3.3 V ───[ R = 47 Ω, 0805 ]─── GPIO_IN\n                                     (cùng GND)",
     "exampleExplain": "R nối tiếp tạo điện trở nguồn, giúp làm dịu xung cạnh cao và hạn một phần dòng đột biến; lựa chọn qua kiểm tra dạng sóng. Không nối hai GPIO đang xuất mức ngược nhau.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "r0805-100r",
     "code": "R0805-100R",
@@ -272,9 +266,8 @@
     "datasheetSearch": "Vishay D12 CRCW0805 100 Ω 1% datasheet",
     "example": "+3.3 V ───[ R = 100 Ω ]───|>| LED đỏ ─── GND\n                            A  K",
     "exampleExplain": "Giả sử LED đỏ có VF≈2.0 V thì I≈(3.3−2.0)/100≈13.0 mA; đo thực tế tùy LED và nguồn. Tại 100 Ω, R tiêu tán khoảng 16.9 mW.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "r0805-220r",
     "code": "R0805-220R",
@@ -289,9 +282,8 @@
     "datasheetSearch": "Vishay D12 CRCW0805 220 Ω 1% datasheet",
     "example": "+3.3 V ───[ R = 220 Ω ]───|>| LED đỏ ─── GND\n                            A  K",
     "exampleExplain": "Giả sử LED đỏ có VF≈2.0 V thì I≈(3.3−2.0)/220≈5.9 mA; đo thực tế tùy LED và nguồn. Tại 220 Ω, R tiêu tán khoảng 7.7 mW.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "r0805-330r",
     "code": "R0805-330R",
@@ -306,9 +298,8 @@
     "datasheetSearch": "Vishay D12 CRCW0805 330 Ω 1% datasheet",
     "example": "+3.3 V ───[ R = 330 Ω ]───|>| LED đỏ ─── GND\n                            A  K",
     "exampleExplain": "Giả sử LED đỏ có VF≈2.0 V thì I≈(3.3−2.0)/330≈3.9 mA; đo thực tế tùy LED và nguồn. Tại 330 Ω, R tiêu tán khoảng 5.1 mW.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "r0805-470r",
     "code": "R0805-470R",
@@ -323,9 +314,8 @@
     "datasheetSearch": "Vishay D12 CRCW0805 470 Ω 1% datasheet",
     "example": "+3.3 V ───[ R = 470 Ω ]───|>| LED đỏ ─── GND\n                            A  K",
     "exampleExplain": "Giả sử LED đỏ có VF≈2.0 V thì I≈(3.3−2.0)/470≈2.8 mA; đo thực tế tùy LED và nguồn. Tại 470 Ω, R tiêu tán khoảng 3.6 mW.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "r0805-1k",
     "code": "R0805-1K",
@@ -340,9 +330,8 @@
     "datasheetSearch": "Vishay D12 CRCW0805 1 kΩ 1% datasheet",
     "example": "+3.3 V ───[ R = 1 kΩ ]───|>| LED đỏ ─── GND\n                            A  K",
     "exampleExplain": "Giả sử LED đỏ có VF≈2.0 V thì I≈(3.3−2.0)/1000≈1.3 mA; đo thực tế tùy LED và nguồn. Tại 1 kΩ, R tiêu tán khoảng 1.7 mW.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "r0805-2k2",
     "code": "R0805-2K2",
@@ -357,9 +346,8 @@
     "datasheetSearch": "Vishay D12 CRCW0805 2.2 kΩ 1% datasheet",
     "example": "3.3 V ─────[ R = 2.2 kΩ ]────┬──── GPIO INPUT\n                            │\n                           [NÚT]\n                            │\n                           GND",
     "exampleExplain": "Khi nhả nút, input được kéo lên 3.3V (HIGH). Khi nhấn, input về GND (LOW). Dòng qua R khi nhấn ≈1.50 mA. Nên chống dội phím bằng phần mềm hoặc mạch RC nếu cần.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "r0805-4k7",
     "code": "R0805-4K7",
@@ -374,9 +362,8 @@
     "datasheetSearch": "Vishay D12 CRCW0805 4.7 kΩ 1% datasheet",
     "example": "3.3 V ─────[ R = 4.7 kΩ ]────┬──── GPIO INPUT\n                            │\n                           [NÚT]\n                            │\n                           GND",
     "exampleExplain": "Khi nhả nút, input được kéo lên 3.3V (HIGH). Khi nhấn, input về GND (LOW). Dòng qua R khi nhấn ≈0.70 mA. Nên chống dội phím bằng phần mềm hoặc mạch RC nếu cần.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "r0805-10k",
     "code": "R0805-10K",
@@ -391,9 +378,8 @@
     "datasheetSearch": "Vishay D12 CRCW0805 10 kΩ 1% datasheet",
     "example": "3.3 V ─────[ R = 10 kΩ ]────┬──── GPIO INPUT\n                            │\n                           [NÚT]\n                            │\n                           GND",
     "exampleExplain": "Khi nhả nút, input được kéo lên 3.3V (HIGH). Khi nhấn, input về GND (LOW). Dòng qua R khi nhấn ≈0.33 mA. Nên chống dội phím bằng phần mềm hoặc mạch RC nếu cần.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "r0805-22k",
     "code": "R0805-22K",
@@ -408,9 +394,8 @@
     "datasheetSearch": "Vishay D12 CRCW0805 22 kΩ 1% datasheet",
     "example": "3.3 V ─────[ R = 22 kΩ ]────┬──── GPIO INPUT\n                            │\n                           [NÚT]\n                            │\n                           GND",
     "exampleExplain": "Khi nhả nút, input được kéo lên 3.3V (HIGH). Khi nhấn, input về GND (LOW). Dòng qua R khi nhấn ≈0.15 mA. Nên chống dội phím bằng phần mềm hoặc mạch RC nếu cần.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "r0805-47k",
     "code": "R0805-47K",
@@ -425,9 +410,8 @@
     "datasheetSearch": "Vishay D12 CRCW0805 47 kΩ 1% datasheet",
     "example": "TÍN HIỆU 0/3.3 V ────────┬──── GPIO INPUT\n                           │\n                     [ R = 47 kΩ ]\n                           │\n                          GND",
     "exampleExplain": "Khi nguồn tín hiệu ở trạng thái high-Z, R giúp nút input trở về LOW, tránh trôi mức. Giá trị càng cao càng ít hao điện, nhưng càng dễ bị nhiễu và rò.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "r0805-100k",
     "code": "R0805-100K",
@@ -442,9 +426,8 @@
     "datasheetSearch": "Vishay D12 CRCW0805 100 kΩ 1% datasheet",
     "example": "TÍN HIỆU 0/3.3 V ────────┬──── GPIO INPUT\n                           │\n                     [ R = 100 kΩ ]\n                           │\n                          GND",
     "exampleExplain": "Khi nguồn tín hiệu ở trạng thái high-Z, R giúp nút input trở về LOW, tránh trôi mức. Giá trị càng cao càng ít hao điện, nhưng càng dễ bị nhiễu và rò.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "r0805-1m",
     "code": "R0805-1M",
@@ -459,9 +442,8 @@
     "datasheetSearch": "Vishay D12 CRCW0805 1 MΩ 1% datasheet",
     "example": "TÍN HIỆU 0/3.3 V ────────┬──── GPIO INPUT\n                           │\n                     [ R = 1 MΩ ]\n                           │\n                          GND",
     "exampleExplain": "Khi nguồn tín hiệu ở trạng thái high-Z, R giúp nút input trở về LOW, tránh trôi mức. Giá trị càng cao càng ít hao điện, nhưng càng dễ bị nhiễu và rò.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "r-axial-025w-1k",
     "code": "R-AXIAL-1K-0.25W",
@@ -476,9 +458,8 @@
     "datasheetSearch": "metal film axial resistor 1 kΩ 0.25W 1 percent datasheet Vishay Yageo",
     "example": "3.3 V ──[ R = 1 kΩ, 1/4W ]──┬── INPUT\n                            │\n                          [NÚT]\n                            │\n                           GND",
     "exampleExplain": "R kéo INPUT lên HIGH; khi ấn nút xuống GND thì LOW. Ở 3.3 V, công suất R nhỏ hơn nhiều 0.25 W.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "r-axial-025w-10k",
     "code": "R-AXIAL-10K-0.25W",
@@ -493,9 +474,8 @@
     "datasheetSearch": "metal film axial resistor 10 kΩ 0.25W 1 percent datasheet Vishay Yageo",
     "example": "3.3 V ──[ R = 10 kΩ, 1/4W ]──┬── INPUT\n                            │\n                          [NÚT]\n                            │\n                           GND",
     "exampleExplain": "R kéo INPUT lên HIGH; khi ấn nút xuống GND thì LOW. Ở 3.3 V, công suất R nhỏ hơn nhiều 0.25 W.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "pot-10k-linear",
     "code": "POT-10K-B",
@@ -510,9 +490,8 @@
     "datasheetSearch": "10K linear potentiometer datasheet B10K 3 pin manufacturer",
     "example": "3.3 V ──────┐\n              [ P1 10 kΩ ]───┬── ADC_IN\nGND ──────────┘             │\n                          [C1] 100 nF\n                            │\n                           GND",
     "exampleExplain": "Hai chân ngoài định nghĩa 0–3.3 V, wiper lấy một phần điện áp để ADC đo. Bố trí C1 gần ADC, kiểm tra giới hạn nguồn trở kháng ADC.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "c-mlcc-22p-0603-c0g",
     "code": "C-MLCC-22P-0603-C0G",
@@ -527,9 +506,8 @@
     "datasheetSearch": "KEMET 0603 22 pF C0G 50 V multilayer ceramic datasheet",
     "example": "Tín hiệu ───[R1 = 10 kΩ]───┬──── Vout\n                           │\n                        [C1 = 22 pF]\n                           │\n                          GND",
     "exampleExplain": "R1 và C1 tạo bộ lọc RC thông thấp có tần số cắt fc≈1/(2πRC)≈723,432 Hz, dùng cho tín hiệu biên độ nhỏ. Tránh hiểu là lọc nhiễu mọi tần số: phụ thuộc R, C và tải.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "c-mlcc-100p-0603-c0g",
     "code": "C-MLCC-100P-0603-C0G",
@@ -544,9 +522,8 @@
     "datasheetSearch": "KEMET 0603 100 pF C0G 50 V multilayer ceramic datasheet",
     "example": "Tín hiệu ───[R1 = 10 kΩ]───┬──── Vout\n                           │\n                        [C1 = 100 pF]\n                           │\n                          GND",
     "exampleExplain": "R1 và C1 tạo bộ lọc RC thông thấp có tần số cắt fc≈1/(2πRC)≈159,155 Hz, dùng cho tín hiệu biên độ nhỏ. Tránh hiểu là lọc nhiễu mọi tần số: phụ thuộc R, C và tải.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "c-mlcc-1n-0603-x7r",
     "code": "C-MLCC-1N-0603-X7R",
@@ -561,9 +538,8 @@
     "datasheetSearch": "KEMET 0603 1 nF X7R 50 V multilayer ceramic datasheet",
     "example": "Tín hiệu ───[R1 = 10 kΩ]───┬──── Vout\n                           │\n                        [C1 = 1 nF]\n                           │\n                          GND",
     "exampleExplain": "R1 và C1 tạo bộ lọc RC thông thấp có tần số cắt fc≈1/(2πRC)≈15,915 Hz, dùng cho tín hiệu biên độ nhỏ. Tránh hiểu là lọc nhiễu mọi tần số: phụ thuộc R, C và tải.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "c-mlcc-10n-0603-x7r",
     "code": "C-MLCC-10N-0603-X7R",
@@ -578,9 +554,8 @@
     "datasheetSearch": "KEMET 0603 10 nF X7R 50 V multilayer ceramic datasheet",
     "example": "Tín hiệu ───[R1 = 10 kΩ]───┬──── Vout\n                           │\n                        [C1 = 10 nF]\n                           │\n                          GND",
     "exampleExplain": "R1 và C1 tạo bộ lọc RC thông thấp có tần số cắt fc≈1/(2πRC)≈1,592 Hz, dùng cho tín hiệu biên độ nhỏ. Tránh hiểu là lọc nhiễu mọi tần số: phụ thuộc R, C và tải.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "c-mlcc-100n-0603-x7r",
     "code": "C-MLCC-100N-0603-X7R",
@@ -595,9 +570,8 @@
     "datasheetSearch": "KEMET 0603 100 nF X7R 50 V multilayer ceramic datasheet",
     "example": "Nguồn 3.3 V ──────┬───────── VCC của IC\n                  │\n              [C1 100 nF]\n                  │\nGND ──────────────┴───────── GND của IC",
     "exampleExplain": "C1 cấp dòng đột biến ngay gần IC và shunt thành phần nhiễu nguồn xuống GND. Dòng không «biến mất» mà khép mạch qua tụ; giữ vòng dòng ngắn. Tính hiệu dụng theo đặc tính bias tại 3.3 V.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "c-mlcc-1u-0805-x7r",
     "code": "C-MLCC-1U-0805-X7R",
@@ -612,9 +586,8 @@
     "datasheetSearch": "KEMET 0805 1 µF X7R 25 V multilayer ceramic datasheet",
     "example": "Nguồn 3.3 V ──────┬───────── VCC của IC\n                  │\n              [C1 1 µF]\n                  │\nGND ──────────────┴───────── GND của IC",
     "exampleExplain": "C1 cấp dòng đột biến ngay gần IC và shunt thành phần nhiễu nguồn xuống GND. Dòng không «biến mất» mà khép mạch qua tụ; giữ vòng dòng ngắn. Tính hiệu dụng theo đặc tính bias tại 3.3 V.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "c-mlcc-4u7-0805-x7r",
     "code": "C-MLCC-4U7-0805-X7R",
@@ -629,9 +602,8 @@
     "datasheetSearch": "KEMET 0805 4.7 µF X7R 25 V multilayer ceramic datasheet",
     "example": "Nguồn 3.3 V ──────┬───────── VCC của IC\n                  │\n              [C1 4.7 µF]\n                  │\nGND ──────────────┴───────── GND của IC",
     "exampleExplain": "C1 cấp dòng đột biến ngay gần IC và shunt thành phần nhiễu nguồn xuống GND. Dòng không «biến mất» mà khép mạch qua tụ; giữ vòng dòng ngắn. Tính hiệu dụng theo đặc tính bias tại 3.3 V.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "c-mlcc-10u-1206-x7r",
     "code": "C-MLCC-10U-1206-X7R",
@@ -646,9 +618,8 @@
     "datasheetSearch": "KEMET 1206 10 µF X7R 25 V multilayer ceramic datasheet",
     "example": "Nguồn 3.3 V ──────┬───────── VCC của IC\n                  │\n              [C1 10 µF]\n                  │\nGND ──────────────┴───────── GND của IC",
     "exampleExplain": "C1 cấp dòng đột biến ngay gần IC và shunt thành phần nhiễu nguồn xuống GND. Dòng không «biến mất» mà khép mạch qua tụ; giữ vòng dòng ngắn. Tính hiệu dụng theo đặc tính bias tại 3.3 V.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "c-mlcc-22u-1210-x7r",
     "code": "C-MLCC-22U-1210-X7R",
@@ -663,9 +634,8 @@
     "datasheetSearch": "KEMET 1210 22 µF X7R 25 V multilayer ceramic datasheet",
     "example": "Nguồn 3.3 V ──────┬───────── VCC của IC\n                  │\n              [C1 22 µF]\n                  │\nGND ──────────────┴───────── GND của IC",
     "exampleExplain": "C1 cấp dòng đột biến ngay gần IC và shunt thành phần nhiễu nguồn xuống GND. Dòng không «biến mất» mà khép mạch qua tụ; giữ vòng dòng ngắn. Tính hiệu dụng theo đặc tính bias tại 3.3 V.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "c-elec-10u-25v",
     "code": "C-EL-10U-25V",
@@ -680,9 +650,8 @@
     "datasheetSearch": "Nichicon UPM 10 µF 25V radial aluminum electrolytic datasheet",
     "example": "Nguồn DC + ──────────┬──────── TẢI\n                       │\n                    + [C1 10 µF/25V]\n                    −  │\nNguồn DC − ──────────┴──────── GND",
     "exampleExplain": "C1 nạp khi nguồn tăng và phóng vào tải lúc nguồn giảm. Với chỉnh lưu cầu 50 Hz, dòng tải 50 mA, ước lượng gợn ΔV≈I/(100×C)≈50.00 Vpp; công thức chỉ là gần đúng, không bao gồm ESR, diode, dạng tải. Nếu nguồn USB/DC ổn định, tác dụng chủ yếu là chống sụt áp và đáp ứng tải.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "c-elec-47u-25v",
     "code": "C-EL-47U-25V",
@@ -697,9 +666,8 @@
     "datasheetSearch": "Nichicon UPM 47 µF 25V radial aluminum electrolytic datasheet",
     "example": "Nguồn DC + ──────────┬──────── TẢI\n                       │\n                    + [C1 47 µF/25V]\n                    −  │\nNguồn DC − ──────────┴──────── GND",
     "exampleExplain": "C1 nạp khi nguồn tăng và phóng vào tải lúc nguồn giảm. Với chỉnh lưu cầu 50 Hz, dòng tải 50 mA, ước lượng gợn ΔV≈I/(100×C)≈10.64 Vpp; công thức chỉ là gần đúng, không bao gồm ESR, diode, dạng tải. Nếu nguồn USB/DC ổn định, tác dụng chủ yếu là chống sụt áp và đáp ứng tải.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "c-elec-100u-25v",
     "code": "C-EL-100U-25V",
@@ -714,9 +682,8 @@
     "datasheetSearch": "Nichicon UPM 100 µF 25V radial aluminum electrolytic datasheet",
     "example": "Nguồn DC + ──────────┬──────── TẢI\n                       │\n                    + [C1 100 µF/25V]\n                    −  │\nNguồn DC − ──────────┴──────── GND",
     "exampleExplain": "C1 nạp khi nguồn tăng và phóng vào tải lúc nguồn giảm. Với chỉnh lưu cầu 50 Hz, dòng tải 50 mA, ước lượng gợn ΔV≈I/(100×C)≈5.00 Vpp; công thức chỉ là gần đúng, không bao gồm ESR, diode, dạng tải. Nếu nguồn USB/DC ổn định, tác dụng chủ yếu là chống sụt áp và đáp ứng tải.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "c-elec-220u-25v",
     "code": "C-EL-220U-25V",
@@ -731,9 +698,8 @@
     "datasheetSearch": "Nichicon UPM 220 µF 25V radial aluminum electrolytic datasheet",
     "example": "Nguồn DC + ──────────┬──────── TẢI\n                       │\n                    + [C1 220 µF/25V]\n                    −  │\nNguồn DC − ──────────┴──────── GND",
     "exampleExplain": "C1 nạp khi nguồn tăng và phóng vào tải lúc nguồn giảm. Với chỉnh lưu cầu 50 Hz, dòng tải 50 mA, ước lượng gợn ΔV≈I/(100×C)≈2.27 Vpp; công thức chỉ là gần đúng, không bao gồm ESR, diode, dạng tải. Nếu nguồn USB/DC ổn định, tác dụng chủ yếu là chống sụt áp và đáp ứng tải.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "c-elec-470u-25v",
     "code": "C-EL-470U-25V",
@@ -748,9 +714,8 @@
     "datasheetSearch": "Nichicon UPM 470 µF 25V radial aluminum electrolytic datasheet",
     "example": "Nguồn DC + ──────────┬──────── TẢI\n                       │\n                    + [C1 470 µF/25V]\n                    −  │\nNguồn DC − ──────────┴──────── GND",
     "exampleExplain": "C1 nạp khi nguồn tăng và phóng vào tải lúc nguồn giảm. Với chỉnh lưu cầu 50 Hz, dòng tải 50 mA, ước lượng gợn ΔV≈I/(100×C)≈1.06 Vpp; công thức chỉ là gần đúng, không bao gồm ESR, diode, dạng tải. Nếu nguồn USB/DC ổn định, tác dụng chủ yếu là chống sụt áp và đáp ứng tải.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "c-elec-1000u-25v",
     "code": "C-EL-1000U-25V",
@@ -765,9 +730,8 @@
     "datasheetSearch": "Nichicon UPM 1000 µF 25V radial aluminum electrolytic datasheet",
     "example": "Nguồn DC + ──────────┬──────── TẢI\n                       │\n                    + [C1 1000 µF/25V]\n                    −  │\nNguồn DC − ──────────┴──────── GND",
     "exampleExplain": "C1 nạp khi nguồn tăng và phóng vào tải lúc nguồn giảm. Với chỉnh lưu cầu 50 Hz, dòng tải 50 mA, ước lượng gợn ΔV≈I/(100×C)≈0.50 Vpp; công thức chỉ là gần đúng, không bao gồm ESR, diode, dạng tải. Nếu nguồn USB/DC ổn định, tác dụng chủ yếu là chống sụt áp và đáp ứng tải.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "c-elec-2200u-25v",
     "code": "C-EL-2200U-25V",
@@ -782,9 +746,8 @@
     "datasheetSearch": "Nichicon UPM 2200 µF 25V radial aluminum electrolytic datasheet",
     "example": "Nguồn DC + ──────────┬──────── TẢI\n                       │\n                    + [C1 2200 µF/25V]\n                    −  │\nNguồn DC − ──────────┴──────── GND",
     "exampleExplain": "C1 nạp khi nguồn tăng và phóng vào tải lúc nguồn giảm. Với chỉnh lưu cầu 50 Hz, dòng tải 50 mA, ước lượng gợn ΔV≈I/(100×C)≈0.23 Vpp; công thức chỉ là gần đúng, không bao gồm ESR, diode, dạng tải. Nếu nguồn USB/DC ổn định, tác dụng chủ yếu là chống sụt áp và đáp ứng tải.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "c-film-100n-63v",
     "code": "C-FILM-100N-63V",
@@ -799,9 +762,8 @@
     "datasheetSearch": "KEMET R82 film capacitor 100 nF 63V datasheet",
     "example": "Vin (AC) ───[ C1 = 100 nF film ]──── Vout\n                                   │\n                              [R1 = 10 kΩ]\n                                   │\n                                  GND",
     "exampleExplain": "C1 và R1 tạo mạch ghép AC / lọc thông cao bậc một, fc≈1/(2π×10 kΩ×0.1 µF)≈159.2 Hz; tín hiệu DC bị chặn khi tụ đã nạp.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "c-film-470n-63v",
     "code": "C-FILM-470N-63V",
@@ -816,9 +778,8 @@
     "datasheetSearch": "KEMET R82 film capacitor 470 nF 63V datasheet",
     "example": "Vin (AC) ───[ C1 = 470 nF film ]──── Vout\n                                   │\n                              [R1 = 10 kΩ]\n                                   │\n                                  GND",
     "exampleExplain": "C1 và R1 tạo mạch ghép AC / lọc thông cao bậc một, fc≈1/(2π×10 kΩ×0.47 µF)≈33.9 Hz; tín hiệu DC bị chặn khi tụ đã nạp.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "c-film-1u-63v",
     "code": "C-FILM-1U-63V",
@@ -833,9 +794,8 @@
     "datasheetSearch": "KEMET R82 film capacitor 1 µF 63V datasheet",
     "example": "Vin (AC) ───[ C1 = 1 µF film ]──── Vout\n                                   │\n                              [R1 = 10 kΩ]\n                                   │\n                                  GND",
     "exampleExplain": "C1 và R1 tạo mạch ghép AC / lọc thông cao bậc một, fc≈1/(2π×10 kΩ×1 µF)≈15.9 Hz; tín hiệu DC bị chặn khi tụ đã nạp.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "c-tantalum-10u-16v",
     "code": "C-TAJ-10U-16V",
@@ -850,9 +810,8 @@
     "datasheetSearch": "KYOCERA AVX TAJ 10 µF 16 V tantalum capacitor datasheet",
     "example": "+5 V ───────────┬──────── VCC tải\n                  │\n             [+ C1 10 µF ]\n             [−  16 V ]\n                  │\nGND ──────────────┴──────── GND tải",
     "exampleExplain": "Tụ shunt nhiễu và cung cấp điện tích tức thời. Lựa điện áp rated đủ dư so với rail; tránh dòng xung quá lớn và không đảo cực. Phối hợp với 100 nF MLCC khi cần bypass cao tần.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "c-tantalum-22u-10v",
     "code": "C-TAJ-22U-10V",
@@ -867,9 +826,8 @@
     "datasheetSearch": "KYOCERA AVX TAJ 22 µF 10 V tantalum capacitor datasheet",
     "example": "+3.3 V ───────────┬──────── VCC tải\n                  │\n             [+ C1 22 µF ]\n             [−  10 V ]\n                  │\nGND ──────────────┴──────── GND tải",
     "exampleExplain": "Tụ shunt nhiễu và cung cấp điện tích tức thời. Lựa điện áp rated đủ dư so với rail; tránh dòng xung quá lớn và không đảo cực. Phối hợp với 100 nF MLCC khi cần bypass cao tần.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "c-tantalum-47u-25v",
     "code": "C-TAJ-47U-25V",
@@ -884,9 +842,8 @@
     "datasheetSearch": "KYOCERA AVX TAJ 47 µF 25 V tantalum capacitor datasheet",
     "example": "+5 V ───────────┬──────── VCC tải\n                  │\n             [+ C1 47 µF ]\n             [−  25 V ]\n                  │\nGND ──────────────┴──────── GND tải",
     "exampleExplain": "Tụ shunt nhiễu và cung cấp điện tích tức thời. Lựa điện áp rated đủ dư so với rail; tránh dòng xung quá lớn và không đảo cực. Phối hợp với 100 nF MLCC khi cần bypass cao tần.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "bts7960-ibt2",
     "code": "BTS7960",
@@ -901,9 +858,8 @@
     "datasheetSearch": "Infineon BTS7960B datasheet; SmartElex BTS7960 Motor Driver Module Manual / IBT-2 43A pinout",
     "example": "VÍ DỤ: Arduino Uno + module IBT-2 + motor 12 V DC\n\nArduino UNO                        IBT-2 (BTS7960)\n  +5V  ───────────────────────────── VCC (logic)\n  GND  ───────────────┬───────────── GND (logic)\n  D5 (PWM) ───────────┼───────────── RPWM\n  D6 (PWM) ───────────┼───────────── LPWM\n  D7 ─────────────────┼───────────── R_EN\n  D8 ─────────────────┼───────────── L_EN\n                      │\n  Nguồn motor 12V + ──┼─[F1]─────── B+\n  Nguồn motor 12V − ──┴───────────── B−\n                                    M+ ───┐\n                                         [M] Motor DC 12 V\n                                    M− ───┘\n\nC1 = 470 µF/35 V (tụ hóa, cực + vào B+, − vào B−)\nC2 = 100 nF/50 V (MLCC song song C1, sát cọc nguồn)\nR1,R2 = 10 kΩ kéo R_EN và L_EN xuống GND.\nF1 = cầu chì chọn theo dây, nguồn và dòng motor.\nR_IS, L_IS: chưa dùng → không nối.\n\nVí dụ logic điều khiển:\n  Bật:   D7=HIGH, D8=HIGH\n  Thuận: D5=PWM 50% (ví dụ 5 kHz), D6=LOW\n  Nghịch:D5=LOW, D6=PWM 50%\n  Dừng:  D5=LOW, D6=LOW\n  Vô hiệu hóa: D7=LOW, D8=LOW",
     "exampleExplain": "Mạch cấp 12 V độc lập cho motor qua B+/B−, Arduino chỉ cấp logic 5 V và tạo PWM. Khi D7/D8 cho phép, một nhánh cầu H đóng ngắt theo PWM và nhánh kia ở mức LOW, đặt điện áp trung bình có dấu xác định lên hai đầu động cơ. Đổi chân PWM đang hoạt động thì đổi cực tính điện áp trung bình nên motor đổi chiều. Duty cycle 50% tạo xấp xỉ nửa điện áp trung bình (bỏ qua tổn hao, đặc tính dòng cảm và trạng thái freewheeling). Dùng PWM 5 kHz để khởi đầu thử nghiệm, không vượt mức 25 kHz của IC. R_EN/L_EN kéo xuống tránh chạy lúc khởi động; tụ C1/C2 giảm sụt áp và nhiễu tại đầu cấp; cầu chì bảo vệ dây và nguồn. Đối với ESP32 3,3 V, cần kiểm tra ngưỡng HIGH của mạch đệm trên module, có thể dùng 74AHCT125 chuyển mức 3,3→5 V.",
-    "qty": 1,
-    "stockStatus": "verified"
-  },
+    "qty": 1
+},
   {
     "id": "74lvc1g126",
     "code": "74LVC1G126",
@@ -918,9 +874,8 @@
     "datasheetSearch": "Texas Instruments SN74LVC1G126 datasheet SCES224S pinout DBV DCK active high OE",
     "example": "VÍ DỤ: 5V logic → 3,3V GPIO ESP32 (buffer 3 trạng thái)\n\n       +3,3V ────────────────┐\n                             │\n                       VCC (5)\n                           ┌───────────────┐\n5V DATA ──────────────────┤ A (2)    Y (4)├─── GPIO ESP32 (input)\n                           │ SN74LVC1G126 │\nESP32 ENABLE (3,3V) ───────┤ OE (1)        │\n                           │        GND(3)├──── GND chung\n                           └───────────────┘\n                             │\n               R1 10kΩ: OE ──┴── GND (kéo xuống)\nC1 100nF/10V X7R: nối VCC (5) ── GND (3), sát IC.\n\nOE=HIGH (3,3V): Y theo A, nhưng HIGH ≈3,3V.\nOE=LOW: Y=Hi-Z (GPIO ESP32 có thể cần điện trở kéo\nlên/kéo xuống 10kΩ để tránh trôi khi OE=LOW).\nChú ý: GPIO ESP32 không chịu 5V; phải cấp IC VCC=3,3V.",
     "exampleExplain": "Khi cấp VCC=3,3V, đầu vào A chịu được mức 5V và đầu ra Y chỉ dao động trong miền 0–3,3V, nên có thể đưa vào GPIO ESP32. OE active-HIGH cho phép truyền, OE LOW làm Y trở kháng cao (không có nghĩa Y=0). R1 10kΩ giữ OE thấp khi ESP32 khởi động; tụ 100nF giảm nhiễu nguồn khi buffer chuyển trạng thái. Không dùng 74LVC1G126 VCC=5V để nâng 3,3→5V vì VIH tối thiểu 3,5V tại VCC=5V; dùng 74AHCT1G126/74AHCT125 hoặc bộ chuyển mức phù hợp nếu cần nâng mức.",
-    "qty": 1,
-    "stockStatus": "verified"
-  },
+    "qty": 1
+},
   {
     "id": "74lvc1g125",
     "code": "74LVC1G125",
@@ -935,9 +890,8 @@
     "datasheetSearch": "Texas Instruments SN74LVC1G125 datasheet SCES223 active low OE SOT-23-5 pinout",
     "example": "VÍ DỤ: Cho phép/ngắt tín hiệu 5V đến GPIO ESP32 (3,3V)\n\n           +3,3V ─────────── VCC (5)\n              │                 │\n             [R1] 10kΩ         [C1] 100nF\n              │                 │\nGPIO ENABLE ──┴──── /OE (1)    GND (3) ── GND chung\n                           ┌─────────────────┐\n5V DATA ───────────────────┤ A (2)           │\n                           │  74LVC1G125     │\nGPIO ESP32 (input) ◄───────┤ Y (4)           │\n                           └─────────────────┘\n\nR1 = 10 kΩ kéo /OE lên +3,3V để mặc định tắt.\nC1 = 100 nF X7R, sát VCC-GND của IC.\nTùy yêu cầu, thêm R2=10 kΩ kéo GPIO input về GND\nđể định mức LOW khi Y đang Hi-Z.\n\nGPIO ENABLE = LOW  → Y theo A (0/3,3V).\nGPIO ENABLE = HIGH → Y = Hi-Z (không tự thành 0).",
     "exampleExplain": "Nguồn IC 3,3V cho phép chân A nhận tín hiệu logic 5V nhưng ngõ Y xuất ra tối đa xấp xỉ 3,3V phù hợp GPIO ESP32. /OE=LOW kích hoạt truyền A→Y, /OE=HIGH ngắt đầu ra (Hi-Z). R1=10kΩ kéo /OE lên 3,3V giữ an toàn lúc MCU reset, trái với 74LVC1G126 cần kéo OE xuống. C1=100nF giảm nhiễu nguồn cục bộ. Khi Y Hi-Z, GPIO có thể trôi nếu không có pull-up/pull-down; thêm R2=10kΩ khi cần. Đây là buffer mức logic, không phải bộ cách ly galvanic.",
-    "qty": 1,
-    "stockStatus": "verified"
-  },
+    "qty": 1
+},
   {
     "id": "bat54s-kl4",
     "code": "BAT54S KL4",
@@ -952,15 +906,14 @@
     "datasheetSearch": "Diodes Incorporated BAT54S marking KL4 DS11005 datasheet 30V 200mA SOT23",
     "example": "VÍ DỤ: KẸP TÍN HIỆU ADC 3,3V BẰNG BAT54S\n\n                      BAT54S\n             chân 1    chân 3    chân 2\nGND ────────────|>|──────●──────|>|──────── +3,3V\n                D1       │      D2\n                         │\nTín hiệu ngoài ─[R1]─────●──────── GPIO/ADC\n                 10kΩ\n\nD1: anode chân 1 (GND), cathode chân 3 (SIGNAL).\nD2: anode chân 3 (SIGNAL), cathode chân 2 (+3,3V).\nR1 giới hạn dòng kẹp, không được bỏ qua.\n\nSIGNAL \u003c -VF       → D1 dẫn từ GND vào SIGNAL.\nSIGNAL > 3,3V+VF   → D2 dẫn từ SIGNAL về +3,3V.\n\nChú ý: mức kẹp có thể vẫn vượt giới hạn GPIO;\nnguồn 3,3V phải có khả năng nhận dòng kẹp.\nMạch này không thay cho level shifter hay TVS ESD.",
     "exampleExplain": "Khi tín hiệu ở 0–3,3V, cả hai diode đều phân cực ngược hoặc chưa đủ phân cực thuận nên hầu như không dẫn. Khi SIGNAL > 3,3V+VF, D2 dẫn từ chân 3 sang chân 2, chuyển dòng qua R1 về rail 3,3V. Khi SIGNAL \u003c -VF, D1 dẫn từ GND chân 1 sang SIGNAL chân 3, hạn chế điện áp âm. R1 giới hạn dòng, ví dụ tín hiệu 5V với VCC=3,3V và VF≈0,3V: dòng kẹp xấp xỉ (5−3,3−0,3)/10kΩ≈0,14mA. Tuy nhiên mức kẹp 3,3V+VF có thể vẫn vượt absolute maximum của GPIO; rail 3,3V cũng có thể tăng nếu không tiêu thụ/hấp thụ dòng. Không coi mạch ví dụ là bảo vệ hoàn chỉnh, nên dùng bộ chuyển mức hoặc IC bảo vệ phù hợp khi nối 5V với ESP32.",
-    "qty": 1,
-    "stockStatus": "verified"
-  },
+    "qty": 1
+},
   {
     "id": "bom-psu-12v-10a",
     "code": "PSU-12V-10A",
     "name": "Adapter kín 12 VDC 10 A, dây rời",
     "category": "Nguồn & DC-DC",
-    "summary": "Nguồn DC chính cho hệ thống. | RoTipBot UR3 V2.4: PS1; SL theo BOM: 1 (chưa kiểm kê).",
+    "summary": "Nguồn DC chính cho hệ thống. | RoTipBot UR3 V2.4: PS1; SL theo BOM: 1.",
     "wiring": "Dùng adapter thương mại hoàn chỉnh, đầu ra DC nối đúng cực qua cầu chì; không tự đấu phần điện lưới nếu chưa đủ chuyên môn.",
     "limits": "Yêu cầu BOM: 12 VDC 10 A (120 W); loại kín, có dây AC. Chưa chốt hãng; xác minh bảo vệ, chứng nhận, công suất liên tục.",
     "pinout": "Đầu ra DC +/− theo nhãn; đầu AC theo nhà sản xuất.",
@@ -969,15 +922,14 @@
     "datasheetSearch": "PSU-12V-10A datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "Adapter 12 V (+) ── cầu chì ── tải (+)\nAdapter 12 V (−) ─────────── tải (−)",
     "exampleExplain": "Cầu chì ở nhánh DC giúp bảo vệ dây khi quá dòng; 10 A là khả năng cấp của nguồn, không phải dòng luôn chạy.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "bom-xt60",
     "code": "XT60",
     "name": "Giắc nguồn XT60 đực + cái",
     "category": "Giắc nối & Dây dẫn",
-    "summary": "Đầu nối nguồn DC phân cực, một cặp. | RoTipBot UR3 V2.4: J1; SL theo BOM: 1 (chưa kiểm kê).",
+    "summary": "Đầu nối nguồn DC phân cực, một cặp. | RoTipBot UR3 V2.4: J1; SL theo BOM: 1.",
     "wiring": "Đấu đúng cực, đầu phía nguồn nên có tiếp điểm tránh chạm; bọc co nhiệt từng dây.",
     "limits": "Dòng và nhiệt độ cho phép tùy hãng, dây và cách hàn; BOM dùng nhánh 12 V.",
     "pinout": "Hai cực ký hiệu +, −.",
@@ -986,15 +938,14 @@
     "datasheetSearch": "XT60 datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "12V+ ── XT60 (+) ── tải+\nGND ── XT60 (−) ── tải−",
     "exampleExplain": "Đầu nối tháo lắp nguồn, không đảo cực.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "bom-spst-15a-12vdc",
     "code": "SPST-15A-12VDC",
     "name": "Công tắc duy trì SPST 15 A / 12 VDC",
     "category": "Công tắc & Nút nhấn",
-    "summary": "Công tắc cơ giữ trạng thái ON/OFF. | RoTipBot UR3 V2.4: SW1; SL theo BOM: 1 (chưa kiểm kê).",
+    "summary": "Công tắc cơ giữ trạng thái ON/OFF. | RoTipBot UR3 V2.4: SW1; SL theo BOM: 1.",
     "wiring": "Mắc nối tiếp nhánh dương DC, phía sau cầu chì bảo vệ.",
     "limits": "BOM yêu cầu 15 A tại 12 VDC; kiểm tra khả năng ngắt tải DC và dòng khởi động.",
     "pinout": "Hai tiếp điểm đóng/ngắt; loại có đèn có thể thêm chân.",
@@ -1003,15 +954,14 @@
     "datasheetSearch": "SPST-15A-12VDC datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "+12V ── F1 ── SW1 ── tải ── GND",
     "exampleExplain": "ON đóng mạch, OFF cắt nguồn tải.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "bom-fuse-atm-10a",
     "code": "FUSE-ATM-10A",
     "name": "Cầu chì lá mini ATM 10 A / 32 VDC",
     "category": "Bảo vệ & Cầu chì",
-    "summary": "Cầu chì lá dùng một lần, bảo vệ nhánh DC khi có quá dòng. | RoTipBot UR3 V2.4: F1; SL theo BOM: 1 (chưa kiểm kê).",
+    "summary": "Cầu chì lá dùng một lần, bảo vệ nhánh DC khi có quá dòng. | RoTipBot UR3 V2.4: F1; SL theo BOM: 1.",
     "wiring": "Mắc nối tiếp dây dương, gần nguồn; dùng đế ATM tương thích. Không thay bằng trị số lớn hơn tùy tiện.",
     "limits": "BOM: 10 A, 32 VDC; kiểm tra đặc tuyến thời gian–dòng và khả năng cắt theo model cụ thể.",
     "pinout": "Hai chân lá không phân cực.",
@@ -1020,15 +970,14 @@
     "datasheetSearch": "FUSE-ATM-10A datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "+12V ──[ ATM 10A ]── tải ── GND",
     "exampleExplain": "Dòng quá mức đủ lâu làm phần tử nóng chảy và ngắt mạch.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "bom-fuse-atm-5a",
     "code": "FUSE-ATM-5A",
     "name": "Cầu chì lá mini ATM 5 A / 32 VDC",
     "category": "Bảo vệ & Cầu chì",
-    "summary": "Cầu chì lá dùng một lần, bảo vệ nhánh DC khi có quá dòng. | RoTipBot UR3 V2.4: F2; SL theo BOM: 1 (chưa kiểm kê).",
+    "summary": "Cầu chì lá dùng một lần, bảo vệ nhánh DC khi có quá dòng. | RoTipBot UR3 V2.4: F2; SL theo BOM: 1.",
     "wiring": "Mắc nối tiếp dây dương, gần nguồn; dùng đế ATM tương thích. Không thay bằng trị số lớn hơn tùy tiện.",
     "limits": "BOM: 5 A, 32 VDC; kiểm tra đặc tuyến thời gian–dòng và khả năng cắt theo model cụ thể.",
     "pinout": "Hai chân lá không phân cực.",
@@ -1037,15 +986,14 @@
     "datasheetSearch": "FUSE-ATM-5A datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "+12V ──[ ATM 5A ]── tải ── GND",
     "exampleExplain": "Dòng quá mức đủ lâu làm phần tử nóng chảy và ngắt mạch.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "bom-fuse-atm-1a",
     "code": "FUSE-ATM-1A",
     "name": "Cầu chì lá mini ATM 1 A / 32 VDC",
     "category": "Bảo vệ & Cầu chì",
-    "summary": "Cầu chì lá dùng một lần, bảo vệ nhánh DC khi có quá dòng. | RoTipBot UR3 V2.4: F3; SL theo BOM: 1 (chưa kiểm kê).",
+    "summary": "Cầu chì lá dùng một lần, bảo vệ nhánh DC khi có quá dòng. | RoTipBot UR3 V2.4: F3; SL theo BOM: 1.",
     "wiring": "Mắc nối tiếp dây dương, gần nguồn; dùng đế ATM tương thích. Không thay bằng trị số lớn hơn tùy tiện.",
     "limits": "BOM: 1 A, 32 VDC; kiểm tra đặc tuyến thời gian–dòng và khả năng cắt theo model cụ thể.",
     "pinout": "Hai chân lá không phân cực.",
@@ -1054,15 +1002,14 @@
     "datasheetSearch": "FUSE-ATM-1A datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "+12V ──[ ATM 1A ]── tải ── GND",
     "exampleExplain": "Dòng quá mức đủ lâu làm phần tử nóng chảy và ngắt mạch.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "bom-fuse-atm-3a",
     "code": "FUSE-ATM-3A",
     "name": "Cầu chì lá mini ATM 3 A / 32 VDC",
     "category": "Bảo vệ & Cầu chì",
-    "summary": "Cầu chì lá dùng một lần, bảo vệ nhánh DC khi có quá dòng. | RoTipBot UR3 V2.4: F4–F6; SL theo BOM: 3 (chưa kiểm kê).",
+    "summary": "Cầu chì lá dùng một lần, bảo vệ nhánh DC khi có quá dòng. | RoTipBot UR3 V2.4: F4–F6; SL theo BOM: 3.",
     "wiring": "Mắc nối tiếp dây dương, gần nguồn; dùng đế ATM tương thích. Không thay bằng trị số lớn hơn tùy tiện.",
     "limits": "BOM: 3 A, 32 VDC; kiểm tra đặc tuyến thời gian–dòng và khả năng cắt theo model cụ thể.",
     "pinout": "Hai chân lá không phân cực.",
@@ -1071,15 +1018,14 @@
     "datasheetSearch": "FUSE-ATM-3A datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "+12V ──[ ATM 3A ]── tải ── GND",
     "exampleExplain": "Dòng quá mức đủ lâu làm phần tử nóng chảy và ngắt mạch.",
-    "qty": 3,
-    "stockStatus": "reference"
-  },
+    "qty": 3
+},
   {
     "id": "bom-holder-atm-16awg",
     "code": "HOLDER-ATM-16AWG",
     "name": "Đế cầu chì mini ATM có nắp, dây 16 AWG",
     "category": "Bảo vệ & Cầu chì",
-    "summary": "Giữ cầu chì lá mini, cho phép thay khi ngắt nguồn. | RoTipBot UR3 V2.4: FH1–FH6; SL theo BOM: 6 (chưa kiểm kê).",
+    "summary": "Giữ cầu chì lá mini, cho phép thay khi ngắt nguồn. | RoTipBot UR3 V2.4: FH1–FH6; SL theo BOM: 6.",
     "wiring": "Mắc nối tiếp nhánh dương, bảo đảm nối chắc; lắp đúng cầu chì.",
     "limits": "BOM: dây 16 AWG, ≥15 A; xác minh định mức DC và nhiệt của đế.",
     "pinout": "Dây vào, dây ra; khe lắp cầu chì ATM.",
@@ -1088,15 +1034,14 @@
     "datasheetSearch": "HOLDER-ATM-16AWG datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "+12V ──[đế + cầu chì ATM]── nhánh tải",
     "exampleExplain": "Đế tự nó không bảo vệ nếu không có cầu chì phù hợp.",
-    "qty": 6,
-    "stockStatus": "reference"
-  },
+    "qty": 6
+},
   {
     "id": "bom-fuse-5x20-0-5a-fast",
     "code": "FUSE-5X20-0.5A-FAST",
     "name": "Cầu chì nhanh 5 × 20 mm, 0,5 A",
     "category": "Bảo vệ & Cầu chì",
-    "summary": "Cầu chì ống tác động nhanh cho nhánh dòng nhỏ. | RoTipBot UR3 V2.4: F7–F9; SL theo BOM: 3 (chưa kiểm kê).",
+    "summary": "Cầu chì ống tác động nhanh cho nhánh dòng nhỏ. | RoTipBot UR3 V2.4: F7–F9; SL theo BOM: 3.",
     "wiring": "Mắc nối tiếp qua đế 5×20; chọn đặc tuyến phù hợp dòng khởi động.",
     "limits": "BOM: 0,5 A, ≥32 VDC; kiểm tra định mức DC và khả năng cắt, không suy ra từ nhãn AC.",
     "pinout": "Hai đầu kim loại, không phân cực.",
@@ -1105,15 +1050,14 @@
     "datasheetSearch": "FUSE-5X20-0.5A-FAST datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "+V ──[F 0,5A]── tải ── GND",
     "exampleExplain": "Ngắt khi quá dòng theo đặc tuyến của hãng.",
-    "qty": 3,
-    "stockStatus": "reference"
-  },
+    "qty": 3
+},
   {
     "id": "bom-holder-5x20",
     "code": "HOLDER-5X20",
     "name": "Đế cầu chì 5 × 20 mm có nắp",
     "category": "Bảo vệ & Cầu chì",
-    "summary": "Giữ cầu chì ống 5×20 mm. | RoTipBot UR3 V2.4: FH7–FH9; SL theo BOM: 3 (chưa kiểm kê).",
+    "summary": "Giữ cầu chì ống 5×20 mm. | RoTipBot UR3 V2.4: FH7–FH9; SL theo BOM: 3.",
     "wiring": "Lắp cầu chì khi mất nguồn; đi dây theo định mức.",
     "limits": "BOM: ≥32 VDC; chọn định mức dòng và loại lắp tương ứng.",
     "pinout": "Hai đầu nối tiếp với cầu chì.",
@@ -1122,15 +1066,14 @@
     "datasheetSearch": "HOLDER-5X20 datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "+V ──[đế 5×20 + F]── tải",
     "exampleExplain": "Tạo kết nối cơ điện chắc chắn, dễ thay cầu chì.",
-    "qty": 3,
-    "stockStatus": "reference"
-  },
+    "qty": 3
+},
   {
     "id": "bom-hobbywing-ubec-10a-2-6s",
     "code": "HOBBYWING-UBEC-10A-2-6S",
     "name": "Hobbywing UBEC 10A 2–6S (30603000)",
     "category": "Nguồn & DC-DC",
-    "summary": "Bộ DC-DC hạ áp chỉnh được, cấp nguồn servo. | RoTipBot UR3 V2.4: U1; SL theo BOM: 1 (chưa kiểm kê).",
+    "summary": "Bộ DC-DC hạ áp chỉnh được, cấp nguồn servo. | RoTipBot UR3 V2.4: U1; SL theo BOM: 1.",
     "wiring": "Ngắt nguồn trước khi chỉnh DIP; dùng 12 V đầu vào, đo đúng 6 V đầu ra trước khi gắn servo. Không cấp servo từ 5V USB MCU.",
     "limits": "VIN 6–25,2 V; VOUT 5/6/7,4/8,4 V; dòng liên tục 10 A, đỉnh 20 A theo hãng. BOM đặt 6 V; xác minh phiên bản và bảng DIP.",
     "pinout": "Dây IN +/−; dây OUT +/−; các DIP chọn áp theo manual.",
@@ -1139,15 +1082,14 @@
     "datasheetSearch": "",
     "example": "12V ── UBEC ── 6V ── servo V+\nGND ───────────────── servo GND",
     "exampleExplain": "UBEC chuyển đổi nguồn công suất riêng cho servo; GND chung với UART khi cần.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "bom-d24v50f5",
     "code": "D24V50F5",
     "name": "Pololu D24V50F5 #2851, buck 5 V 5 A",
     "category": "Nguồn & DC-DC",
-    "summary": "Bộ hạ áp đồng bộ, đầu ra 5 V cố định. | RoTipBot UR3 V2.4: U2; SL theo BOM: 1 (chưa kiểm kê).",
+    "summary": "Bộ hạ áp đồng bộ, đầu ra 5 V cố định. | RoTipBot UR3 V2.4: U2; SL theo BOM: 1.",
     "wiring": "Nối VIN=12 V, GND chung, VOUT đến nhánh LED 5 V; EN theo tài liệu hãng. Không vượt công suất nhiệt.",
     "limits": "VIN khoảng 6–38 V (phụ thuộc tải); 5 V ±4%, dòng liên tục điển hình tới 5 A tùy tản nhiệt; hiệu suất điển hình 85–95%.",
     "pinout": "VIN, VOUT, EN, GND ×2.",
@@ -1156,15 +1098,14 @@
     "datasheetSearch": "",
     "example": "12V ── VIN [D24V50F5] VOUT ── 5V tải\nGND ───────── GND ───────────── GND",
     "exampleExplain": "Buck giảm điện áp thay vì tiêu tán phần chênh lệch như điện trở.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "bom-bus-bar-8p-20a",
     "code": "BUS-BAR-8P-20A",
     "name": "Thanh chia điện một cực, 8 vị trí, 20 A",
     "category": "Giắc nối & Dây dẫn",
-    "summary": "Thanh phân phối một nút điện chung. | RoTipBot UR3 V2.4: TB1–TB4; SL theo BOM: 4 (chưa kiểm kê).",
+    "summary": "Thanh phân phối một nút điện chung. | RoTipBot UR3 V2.4: TB1–TB4; SL theo BOM: 4.",
     "wiring": "Dùng thanh riêng cho mỗi rail +12 V, +6 V, +5 V hoặc GND; tuyệt đối không nối các rail khác áp chung một thanh.",
     "limits": "BOM: 8 vị trí, 20 A, có nắp; kiểm tra dòng tổng và tiết diện dây.",
     "pinout": "Tám cọc nối chung điện; không phải 8 kênh cách ly.",
@@ -1173,15 +1114,14 @@
     "datasheetSearch": "BUS-BAR-8P-20A datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "+12V ──●──●──●── các nhánh\n       │  │  │\n       F1 F2 F3",
     "exampleExplain": "Các nhánh cùng điện áp trên một thanh; cầu chì từng nhánh theo thiết kế.",
-    "qty": 4,
-    "stockStatus": "reference"
-  },
+    "qty": 4
+},
   {
     "id": "bom-c-el-470u-16v-105c",
     "code": "C-EL-470U-16V-105C",
     "name": "Tụ hóa 470 µF / 16 V / 105 °C, chân cắm",
     "category": "Tụ hóa / Tụ điện phân",
-    "summary": "Tụ tích trữ năng lượng và lọc dao động nguồn. | RoTipBot UR3 V2.4: C1; SL theo BOM: 1 (chưa kiểm kê).",
+    "summary": "Tụ tích trữ năng lượng và lọc dao động nguồn. | RoTipBot UR3 V2.4: C1; SL theo BOM: 1.",
     "wiring": "Mắc song song nguồn DC đúng cực; không mắc nối tiếp đường cấp.",
     "limits": "470 µF, 16 V, 105 °C theo BOM; kiểm tra ESR, dòng gợn, tuổi thọ; 16 V cần kiểm tra biên độ xung trên rail 12 V (có thể chọn 25 V nếu phù hợp).",
     "pinout": "Cực + và −, vạch thân thường chỉ −.",
@@ -1190,15 +1130,14 @@
     "datasheetSearch": "C-EL-470U-16V-105C datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "+12V ──┬── tải\n        +│ C 470µF\nGND ────┴── GND",
     "exampleExplain": "Tụ bù dòng trong quá độ, giảm sụt áp; không thể thay nguồn thiếu công suất.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "bom-c-th-100n-50v-x7r",
     "code": "C-TH-100N-50V-X7R",
     "name": "Tụ gốm X7R 100 nF / 50 V, chân cắm",
     "category": "Tụ gốm (MLCC)",
-    "summary": "Tụ không phân cực, lọc nhiễu và tạo mạch RC. | RoTipBot UR3 V2.4: C2, C5, C6; SL theo BOM: 3 (chưa kiểm kê).",
+    "summary": "Tụ không phân cực, lọc nhiễu và tạo mạch RC. | RoTipBot UR3 V2.4: C2, C5, C6; SL theo BOM: 3.",
     "wiring": "Mắc VCC-GND gần tải nếu bypass; hoặc từ tín hiệu xuống GND với R nối tiếp để lọc.",
     "limits": "100 nF, 50 V, X7R, chân cắm theo BOM; điện dung thực phụ thuộc thiên áp DC, nhiệt độ và dung sai.",
     "pinout": "Hai chân không phân cực.",
@@ -1207,15 +1146,14 @@
     "datasheetSearch": "C-TH-100N-50V-X7R datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "GPIO ──●── INPUT\n        │\n      100nF\n        │\n       GND",
     "exampleExplain": "Tụ giảm biến thiên nhanh; khi kết hợp R tạo hằng số thời gian RC.",
-    "qty": 3,
-    "stockStatus": "reference"
-  },
+    "qty": 3
+},
   {
     "id": "bom-test-point-pcb",
     "code": "TEST-POINT-PCB",
     "name": "Chốt đo điện áp cách điện, chân hàn PCB",
     "category": "Giắc nối & Dây dẫn",
-    "summary": "Điểm kiểm tra điện áp trên mạch. | RoTipBot UR3 V2.4: TP0–TP3; SL theo BOM: 4 (chưa kiểm kê).",
+    "summary": "Điểm kiểm tra điện áp trên mạch. | RoTipBot UR3 V2.4: TP0–TP3; SL theo BOM: 4.",
     "wiring": "Hàn test point lên rail cần đo, dùng GND tham chiếu và tránh chập đầu que đo.",
     "limits": "BOM: chân hàn PCB; chọn cách điện và kích thước phù hợp.",
     "pinout": "Một nút điện, thân cách điện tùy loại.",
@@ -1224,15 +1162,14 @@
     "datasheetSearch": "TEST-POINT-PCB datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "TP (+rail) ── đồng hồ V ── TP (GND)",
     "exampleExplain": "Đo điện áp bằng đồng hồ ở chế độ DC V, không đo dòng bằng cách chập hai điểm.",
-    "qty": 4,
-    "stockStatus": "reference"
-  },
+    "qty": 4
+},
   {
     "id": "bom-sts3215-c001",
     "code": "STS3215-C001",
     "name": "Feetech STS3215-C001 7,4 V, Seeed 108090023",
     "category": "Động cơ & Driver",
-    "summary": "Servo bus TTL bán song công, phản hồi vị trí và tải, encoder từ. | RoTipBot UR3 V2.4: M1–M3; SL theo BOM: 3 (chưa kiểm kê).",
+    "summary": "Servo bus TTL bán song công, phản hồi vị trí và tải, encoder từ. | RoTipBot UR3 V2.4: M1–M3; SL theo BOM: 3.",
     "wiring": "Cấp nguồn servo riêng, DATA qua bus adapter, GND chung với MCU; cài ID riêng 1/2/3 trước khi nối đồng bus.",
     "limits": "Datasheet C001: 4–7,4 V; tại 6 V mô-men kẹt 16,5 kg·cm, dòng kẹt 2 A; tại 7,4 V 19,5 kg·cm, 2,5 A. Không dùng mô-men kẹt như tải liên tục.",
     "pinout": "V+, GND, DATA TTL; kiểm tra vị trí chân theo hình trong tài liệu và đúng cáp.",
@@ -1241,15 +1178,14 @@
     "datasheetSearch": "",
     "example": "6V UBEC ── V+ servo\nGND ─────── GND servo\nESP32 UART ↔ Bus Adapter ↔ DATA servo",
     "exampleExplain": "Ba servo chia sẻ đường DATA nhưng nhận lệnh theo ID; cấp đủ dòng đỉnh. Điện áp 6 V trong BOM hỗ trợ theo datasheet.",
-    "qty": 3,
-    "stockStatus": "reference"
-  },
+    "qty": 3
+},
   {
     "id": "bom-esp32-devkitc-32e",
     "code": "ESP32-DEVKITC-32E",
     "name": "Espressif ESP32-DevKitC-32E (ESP32-WROOM-32E)",
     "category": "Vi điều khiển & Bo phát triển",
-    "summary": "Bo phát triển ESP32 Wi-Fi/Bluetooth, UART, PWM, ADC. | RoTipBot UR3 V2.4: A2; SL theo BOM: 1 (chưa kiểm kê).",
+    "summary": "Bo phát triển ESP32 Wi-Fi/Bluetooth, UART, PWM, ADC. | RoTipBot UR3 V2.4: A2; SL theo BOM: 1.",
     "wiring": "Nạp qua USB; giao tiếp adapter bằng UART đúng TX/RX và GND; không cấp đồng thời USB và nguồn ngoài trái hướng dẫn.",
     "limits": "Logic GPIO 3,3 V; cấp một trong USB, chân 5V hoặc chân 3V3 theo guide. Không dùng điện áp 5 V trực tiếp vào GPIO.",
     "pinout": "USB Micro-B; 5V, 3V3, GND, EN, GPIO; UART có thể ánh xạ. Tránh chân flash và kiểm tra chân strapping.",
@@ -1258,15 +1194,14 @@
     "datasheetSearch": "",
     "example": "PC ── USB ── ESP32\nGPIO TX ── RX adapter\nGPIO RX ── TX adapter\nGND ────── GND",
     "exampleExplain": "UART trao đổi lệnh servo; GPIO điều khiển MOSFET, đọc opto/switch.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "bom-bus-servo-adapter-a-25514",
     "code": "BUS-SERVO-ADAPTER-A-25514",
     "name": "Waveshare Bus Servo Adapter (A) #25514",
     "category": "Động cơ & Driver",
-    "summary": "Chuyển UART của MCU sang bus servo TTL bán song công. | RoTipBot UR3 V2.4: A4; SL theo BOM: 1 (chưa kiểm kê).",
+    "summary": "Chuyển UART của MCU sang bus servo TTL bán song công. | RoTipBot UR3 V2.4: A4; SL theo BOM: 1.",
     "wiring": "MCU TX nối RX adapter, RX nối TX adapter, GND chung; cấp 6 V đã đo và kiểm tra jumper trước khi nối servo 6 V.",
     "limits": "Tài liệu hãng: đầu vào danh định 9–12,6 V, thực tế hỗ trợ 5–8,4 V; nguồn phải khớp servo; UART đúng baud. Kiểm tra logic và jumper phiên bản thực.",
     "pinout": "UART TX/RX/GND; nguồn DC; cổng servo V+/GND/DATA, jumper theo wiki.",
@@ -1275,15 +1210,14 @@
     "datasheetSearch": "",
     "example": "ESP32 TX/RX ↔ Adapter A ↔ DATA servo\nUBEC 6V ─── Adapter/servo V+",
     "exampleExplain": "Adapter thực hiện giao tiếp một dây DATA, tránh hai đầu ra MCU và servo cùng lái bus.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "bom-dupont-3p-ff-15cm",
     "code": "DUPONT-3P-FF-15CM",
     "name": "Dây UART Dupont cái–cái 3 lõi, 2,54 mm, 15 cm",
     "category": "Giắc nối & Dây dẫn",
-    "summary": "Bộ dây ngắn nối UART logic. | RoTipBot UR3 V2.4: W1; SL theo BOM: 1 (chưa kiểm kê).",
+    "summary": "Bộ dây ngắn nối UART logic. | RoTipBot UR3 V2.4: W1; SL theo BOM: 1.",
     "wiring": "Nối TX→RX, RX←TX và GND chung theo nhãn.",
     "limits": "BOM 3 lõi, bước 2,54 mm, 15 cm; không dùng cho dòng servo.",
     "pinout": "Ba dây riêng, không có thứ tự cố định.",
@@ -1292,15 +1226,14 @@
     "datasheetSearch": "DUPONT-3P-FF-15CM datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "TX ── RX\nRX ── TX\nGND ─ GND",
     "exampleExplain": "Hai tín hiệu truyền nhận và một tham chiếu điện áp.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "bom-5264-3p-22awg-30cm",
     "code": "5264-3P-22AWG-30CM",
     "name": "Dây servo 5264-3P có đầu đối, 22 AWG, 30 cm",
     "category": "Giắc nối & Dây dẫn",
-    "summary": "Cáp 3 lõi nguồn và dữ liệu bus servo. | RoTipBot UR3 V2.4: J2L, J2R, J2K; SL theo BOM: 3 (chưa kiểm kê).",
+    "summary": "Cáp 3 lõi nguồn và dữ liệu bus servo. | RoTipBot UR3 V2.4: J2L, J2R, J2K; SL theo BOM: 3.",
     "wiring": "Kiểm tra bằng sơ đồ hãng và đồng hồ thông mạch trước khi cắm; không đảo nguồn.",
     "limits": "BOM: 22 AWG, ≥3 A, 30 cm; xác minh khả năng dòng của cả dây và đầu nối.",
     "pinout": "V+, GND, DATA theo đầu servo, không suy màu dây.",
@@ -1309,15 +1242,14 @@
     "datasheetSearch": "5264-3P-22AWG-30CM datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "6V ── V+\nGND ─ GND\nDATA ─ DATA",
     "exampleExplain": "Nguồn và tín hiệu chung trong một cáp.",
-    "qty": 3,
-    "stockStatus": "reference"
-  },
+    "qty": 3
+},
   {
     "id": "bom-servo-data-3p",
     "code": "SERVO-DATA-3P",
     "name": "Dây tín hiệu 3P tương thích cổng servo A4",
     "category": "Giắc nối & Dây dẫn",
-    "summary": "Dây khai thác chân DATA của cổng servo adapter. | RoTipBot UR3 V2.4: JDATA; SL theo BOM: 1 (chưa kiểm kê).",
+    "summary": "Dây khai thác chân DATA của cổng servo adapter. | RoTipBot UR3 V2.4: JDATA; SL theo BOM: 1.",
     "wiring": "Đối chiếu pinout A4; nối DATA tới bus, giữ tham chiếu GND đúng thiết kế, không nối nhầm nguồn.",
     "limits": "BOM yêu cầu khớp cổng A4; chưa chốt mã giắc. Kiểm tra chiều chân và logic.",
     "pinout": "Ba vị trí đầu nối; dùng DATA theo BOM, các chân khác theo sơ đồ.",
@@ -1326,15 +1258,14 @@
     "datasheetSearch": "SERVO-DATA-3P datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "Adapter DATA ── DATA bus servo\nGND chung theo sơ đồ",
     "exampleExplain": "DATA là tín hiệu bán song công, không phải đường nguồn.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "bom-ao3400a",
     "code": "AO3400A",
     "name": "AO3400A MOSFET kênh N, SOT-23",
     "category": "Transistor & MOSFET",
-    "summary": "MOSFET logic-level kênh N, công tắc low-side cho vòng LED. | RoTipBot UR3 V2.4: Q1, Q2; SL theo BOM: 2 (chưa kiểm kê).",
+    "summary": "MOSFET logic-level kênh N, công tắc low-side cho vòng LED. | RoTipBot UR3 V2.4: Q1, Q2; SL theo BOM: 2.",
     "wiring": "Gate qua 100 Ω từ GPIO, điện trở 100 kΩ G-S kéo xuống; S=GND, D nối cực âm tải LED, cực dương LED qua hạn dòng tới 5 V.",
     "limits": "VDS max 30 V, VGS max ±12 V; RDS(on) max 48 mΩ @2,5 V, 32 mΩ @4,5 V; ID 5,7 A chỉ theo điều kiện datasheet, không phải dòng thực trên mọi PCB.",
     "pinout": "SOT-23: 1=G, 2=S, 3=D; đối chiếu hình top view datasheet.",
@@ -1343,15 +1274,14 @@
     "datasheetSearch": "",
     "example": "5V ── LED + R ── D\nGPIO ──100Ω── G  AO3400A\n             │   S ── GND\n            100kΩ│\n             └───┘",
     "exampleExplain": "GPIO HIGH tạo VGS≈3,3 V giúp dẫn dòng tải; LOW hoặc reset thì R kéo gate thấp. Không dùng VGS(th) để suy ra MOSFET mở hoàn toàn.",
-    "qty": 2,
-    "stockStatus": "reference"
-  },
+    "qty": 2
+},
   {
     "id": "bom-sot23-dip-2-54",
     "code": "SOT23-DIP-2.54",
     "name": "Bo chuyển SOT-23 sang chân cắm 2,54 mm",
     "category": "Phụ kiện lắp ráp",
-    "summary": "Bo chuyển footprint để thử MOSFET SMD trên board lỗ. | RoTipBot UR3 V2.4: AD1, AD2; SL theo BOM: 2 (chưa kiểm kê).",
+    "summary": "Bo chuyển footprint để thử MOSFET SMD trên board lỗ. | RoTipBot UR3 V2.4: AD1, AD2; SL theo BOM: 2.",
     "wiring": "Hàn đúng chiều dấu chân 1 rồi đo thông mạch; không giả định thứ tự ba chân.",
     "limits": "SOT-23 3 chân sang 2,54 mm; định mức dòng tùy đường đồng.",
     "pinout": "Ba pad SOT-23 ra header; đánh số tùy PCB.",
@@ -1360,15 +1290,14 @@
     "datasheetSearch": "SOT23-DIP-2.54 datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "AO3400A pad G/S/D ── adapter ── header G/S/D",
     "exampleExplain": "Chỉ đổi footprint, không đổi chức năng điện hoặc pinout linh kiện.",
-    "qty": 2,
-    "stockStatus": "reference"
-  },
+    "qty": 2
+},
   {
     "id": "bom-r-axial-100r-025w",
     "code": "R-AXIAL-100R-025W",
     "name": "Điện trở chân cắm 100 Ω, 1% / ¼ W",
     "category": "Điện trở",
-    "summary": "Điện trở nối tiếp gate MOSFET, giảm dòng xung nạp gate. | RoTipBot UR3 V2.4: R5, R7; SL theo BOM: 2 (chưa kiểm kê).",
+    "summary": "Điện trở nối tiếp gate MOSFET, giảm dòng xung nạp gate. | RoTipBot UR3 V2.4: R5, R7; SL theo BOM: 2.",
     "wiring": "Mắc nối tiếp để hạn dòng hoặc kéo mức theo sơ đồ.",
     "limits": "R=100 Ω, ±1%, 0,25 W theo BOM; kiểm tra công suất I²R và điện áp tối đa.",
     "pinout": "Hai dây dẫn, không phân cực.",
@@ -1377,15 +1306,14 @@
     "datasheetSearch": "R-AXIAL-100R-025W datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "Tín hiệu ──[ 100 Ω ]── tải",
     "exampleExplain": "Điện áp rơi trên R=I×R; chọn công suất với dự phòng nhiệt.",
-    "qty": 2,
-    "stockStatus": "reference"
-  },
+    "qty": 2
+},
   {
     "id": "bom-r-axial-100k-025w",
     "code": "R-AXIAL-100K-025W",
     "name": "Điện trở chân cắm 100 kΩ, 1% / ¼ W",
     "category": "Điện trở",
-    "summary": "Điện trở kéo xuống gate, giữ MOSFET tắt lúc reset. | RoTipBot UR3 V2.4: R6, R8; SL theo BOM: 2 (chưa kiểm kê).",
+    "summary": "Điện trở kéo xuống gate, giữ MOSFET tắt lúc reset. | RoTipBot UR3 V2.4: R6, R8; SL theo BOM: 2.",
     "wiring": "Mắc nối tiếp để hạn dòng hoặc kéo mức theo sơ đồ.",
     "limits": "R=100 kΩ, ±1%, 0,25 W theo BOM; kiểm tra công suất I²R và điện áp tối đa.",
     "pinout": "Hai dây dẫn, không phân cực.",
@@ -1394,15 +1322,14 @@
     "datasheetSearch": "R-AXIAL-100K-025W datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "Tín hiệu ──[ 100 kΩ ]── tải",
     "exampleExplain": "Điện áp rơi trên R=I×R; chọn công suất với dự phòng nhiệt.",
-    "qty": 2,
-    "stockStatus": "reference"
-  },
+    "qty": 2
+},
   {
     "id": "bom-r-axial-1k8-025w",
     "code": "R-AXIAL-1K8-025W",
     "name": "Điện trở chân cắm 1,8 kΩ, 1% / ¼ W",
     "category": "Điện trở",
-    "summary": "Hạn dòng LED đầu vào opto PC817. | RoTipBot UR3 V2.4: R31; SL theo BOM: 1 (chưa kiểm kê).",
+    "summary": "Hạn dòng LED đầu vào opto PC817. | RoTipBot UR3 V2.4: R31; SL theo BOM: 1.",
     "wiring": "Mắc nối tiếp để hạn dòng hoặc kéo mức theo sơ đồ.",
     "limits": "R=1,8 kΩ, ±1%, 0,25 W theo BOM; kiểm tra công suất I²R và điện áp tối đa.",
     "pinout": "Hai dây dẫn, không phân cực.",
@@ -1411,15 +1338,14 @@
     "datasheetSearch": "R-AXIAL-1K8-025W datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "Tín hiệu ──[ 1,8 kΩ ]── tải",
     "exampleExplain": "Điện áp rơi trên R=I×R; chọn công suất với dự phòng nhiệt.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "bom-r-axial-820r-025w",
     "code": "R-AXIAL-820R-025W",
     "name": "Điện trở chân cắm 820 Ω, 1% / ¼ W",
     "category": "Điện trở",
-    "summary": "Hạn dòng LED đầu vào opto PC817. | RoTipBot UR3 V2.4: R33; SL theo BOM: 1 (chưa kiểm kê).",
+    "summary": "Hạn dòng LED đầu vào opto PC817. | RoTipBot UR3 V2.4: R33; SL theo BOM: 1.",
     "wiring": "Mắc nối tiếp để hạn dòng hoặc kéo mức theo sơ đồ.",
     "limits": "R=820 Ω, ±1%, 0,25 W theo BOM; kiểm tra công suất I²R và điện áp tối đa.",
     "pinout": "Hai dây dẫn, không phân cực.",
@@ -1428,15 +1354,14 @@
     "datasheetSearch": "R-AXIAL-820R-025W datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "Tín hiệu ──[ 820 Ω ]── tải",
     "exampleExplain": "Điện áp rơi trên R=I×R; chọn công suất với dự phòng nhiệt.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "bom-jst-xh-2p",
     "code": "JST-XH-2P",
     "name": "Giắc JST-XH 2P, bước 2,50 mm, kèm dây",
     "category": "Giắc nối & Dây dẫn",
-    "summary": "Cặp đầu nối dây–PCB phân cực cho LED và công tắc. | RoTipBot UR3 V2.4: J3–J6; SL theo BOM: 4 (chưa kiểm kê).",
+    "summary": "Cặp đầu nối dây–PCB phân cực cho LED và công tắc. | RoTipBot UR3 V2.4: J3–J6; SL theo BOM: 4.",
     "wiring": "Chốt cực tính trước khi hàn; kiểm tra thông mạch và ghép đúng series XH.",
     "limits": "2P, pitch 2,50 mm; dòng phụ thuộc contact, dây, nhiệt độ và hãng thực tế.",
     "pinout": "Hai chân; chức năng tùy sơ đồ.",
@@ -1445,15 +1370,14 @@
     "datasheetSearch": "JST-XH-2P datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "PCB pin 1 ── dây 1\nPCB pin 2 ── dây 2",
     "exampleExplain": "Giúp tháo lắp vòng LED và công tắc hành trình.",
-    "qty": 4,
-    "stockStatus": "reference"
-  },
+    "qty": 4
+},
   {
     "id": "bom-kw12-3",
     "code": "KW12-3",
     "name": "Công tắc hành trình KW12-3 cần gạt COM/NC/NO",
     "category": "Công tắc & Nút nhấn",
-    "summary": "Microswitch cơ khí chuyển tiếp điểm theo vị trí cần gạt. | RoTipBot UR3 V2.4: SW2, SW3; SL theo BOM: 2 (chưa kiểm kê).",
+    "summary": "Microswitch cơ khí chuyển tiếp điểm theo vị trí cần gạt. | RoTipBot UR3 V2.4: SW2, SW3; SL theo BOM: 2.",
     "wiring": "Dùng COM nối GND, NO tới GPIO kéo lên 3,3 V nếu muốn nhấn=LOW; chống dội bằng RC/phần mềm.",
     "limits": "BOM dạng 3 chân; định mức dòng/áp phải theo nhãn phiên bản, có thể khác nhau.",
     "pinout": "COM chung, NC thường đóng, NO thường mở.",
@@ -1462,15 +1386,14 @@
     "datasheetSearch": "KW12-3 datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "3V3 ──10kΩ──●── GPIO\n             │\n             NO\n             COM ── GND",
     "exampleExplain": "Ở trạng thái chưa tác động, GPIO HIGH; khi đóng NO, GPIO LOW.",
-    "qty": 2,
-    "stockStatus": "reference"
-  },
+    "qty": 2
+},
   {
     "id": "bom-pc817",
     "code": "PC817",
     "name": "Sharp PC817 optocoupler DIP-4",
     "category": "LED & Quang điện",
-    "summary": "LED hồng ngoại nội và phototransistor cách ly tín hiệu, báo nguồn. | RoTipBot UR3 V2.4: U4, U5; SL theo BOM: 2 (chưa kiểm kê).",
+    "summary": "LED hồng ngoại nội và phototransistor cách ly tín hiệu, báo nguồn. | RoTipBot UR3 V2.4: U4, U5; SL theo BOM: 2.",
     "wiring": "Nguồn cần báo qua R hạn dòng vào chân 1, chân 2 về GND phía vào. Collector kéo lên 3,3V, emitter về GND phía MCU; không nối GND hai miền nếu yêu cầu cách ly.",
     "limits": "Sharp PC817X: CTR 50–600% tại IF=5mA, VCE=5V; VCEO 80 V cho dòng PC817X theo datasheet; thử cách ly 5 kVrms không đồng nghĩa điện áp làm việc. Chọn đúng rank CTR.",
     "pinout": "DIP-4: 1=A, 2=K, 3=E, 4=C.",
@@ -1479,15 +1402,14 @@
     "datasheetSearch": "",
     "example": "12V ──1.8kΩ── A(1) →| K(2)── GND_in\n3V3 ──10kΩ──●── C(4)\n           GPIO   E(3)── GND_MCU",
     "exampleExplain": "LED trong opto sáng, transistor dẫn kéo GPIO LOW; khi tắt LED thì pull-up kéo HIGH. Kiểm tra CTR và dòng LED thực.",
-    "qty": 2,
-    "stockStatus": "reference"
-  },
+    "qty": 2
+},
   {
     "id": "bom-dip4-socket-2-54",
     "code": "DIP4-SOCKET-2.54",
     "name": "Đế IC DIP-4, bước 2,54 mm",
     "category": "Phụ kiện lắp ráp",
-    "summary": "Đế cắm tháo lắp IC PC817 khi bảo trì. | RoTipBot UR3 V2.4: SK4, SK5; SL theo BOM: 2 (chưa kiểm kê).",
+    "summary": "Đế cắm tháo lắp IC PC817 khi bảo trì. | RoTipBot UR3 V2.4: SK4, SK5; SL theo BOM: 2.",
     "wiring": "Hàn đế đúng hướng; cắm PC817 đúng dấu pin 1 lúc tắt nguồn.",
     "limits": "DIP-4, bước chân 2,54 mm; kiểm tra khoảng cách hai hàng và đúng footprint.",
     "pinout": "4 tiếp điểm, đánh dấu hướng chân 1.",
@@ -1496,15 +1418,14 @@
     "datasheetSearch": "DIP4-SOCKET-2.54 datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "PC817 chân 1–4 ── đế DIP4 ── PCB",
     "exampleExplain": "Đế không thay đổi chức năng điện, giảm phải tháo hàn IC.",
-    "qty": 2,
-    "stockStatus": "reference"
-  },
+    "qty": 2
+},
   {
     "id": "bom-usb3-hub-4p-powered",
     "code": "USB3-HUB-4P-POWERED",
     "name": "Hub USB 3.0 4 cổng, nguồn rời, chống cấp ngược",
     "category": "Giắc nối & Dây dẫn",
-    "summary": "Mở rộng cổng USB cho ESP32 và camera. | RoTipBot UR3 V2.4: HUB1; SL theo BOM: 1 (chưa kiểm kê).",
+    "summary": "Mở rộng cổng USB cho ESP32 và camera. | RoTipBot UR3 V2.4: HUB1; SL theo BOM: 1.",
     "wiring": "Dùng nguồn kèm hub, nối upstream với PC, downstream tới thiết bị; kiểm tra không cấp ngược vào host.",
     "limits": "BOM yêu cầu 4 cổng USB 3.0 và nguồn riêng, chống cấp ngược; kiểm tra băng thông đồng thời, nguồn/cổng và chống backfeed theo model.",
     "pinout": "Một upstream, bốn downstream và nguồn ngoài theo model.",
@@ -1513,15 +1434,14 @@
     "datasheetSearch": "USB3-HUB-4P-POWERED datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "PC USB3 ── hub có nguồn riêng ── D405 / camera / ESP32",
     "exampleExplain": "Nhiều thiết bị chia sẻ băng thông upstream, không mặc định mỗi cổng đạt tối đa đồng thời.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "bom-usb-a-micro-b-data-1m",
     "code": "USB-A-MICRO-B-DATA-1M",
     "name": "Cáp USB-A sang Micro-B dữ liệu, 1 m",
     "category": "Giắc nối & Dây dẫn",
-    "summary": "Cáp nguồn và dữ liệu USB cho bo ESP32. | RoTipBot UR3 V2.4: W2; SL theo BOM: 1 (chưa kiểm kê).",
+    "summary": "Cáp nguồn và dữ liệu USB cho bo ESP32. | RoTipBot UR3 V2.4: W2; SL theo BOM: 1.",
     "wiring": "Cắm vào PC/hub và ESP32 Micro-B; không dùng cáp chỉ sạc.",
     "limits": "BOM dài 1 m, phải có dây dữ liệu; kiểm tra độ ổn định đường truyền.",
     "pinout": "USB-A ↔ Micro-B tiêu chuẩn.",
@@ -1530,15 +1450,14 @@
     "datasheetSearch": "USB-A-MICRO-B-DATA-1M datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "PC USB-A ── cáp ── ESP32 Micro-B",
     "exampleExplain": "USB cấp nguồn và giao tiếp chip USB-UART để nạp firmware.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "bom-usb-a-c-5gbps-2m",
     "code": "USB-A-C-5GBPS-2M",
     "name": "Cáp USB-A sang USB-C USB 3.1 Gen 1, 2 m",
     "category": "Giắc nối & Dây dẫn",
-    "summary": "Cáp dữ liệu SuperSpeed cho RealSense D405. | RoTipBot UR3 V2.4: W3; SL theo BOM: 1 (chưa kiểm kê).",
+    "summary": "Cáp dữ liệu SuperSpeed cho RealSense D405. | RoTipBot UR3 V2.4: W3; SL theo BOM: 1.",
     "wiring": "Nối camera vào cổng USB 3.x, kiểm tra tốc độ link; không dùng cáp chỉ sạc.",
     "limits": "BOM: 5 Gbps, 2 m; cáp phải hỗ trợ dữ liệu USB 3.x.",
     "pinout": "USB-A SuperSpeed ↔ USB-C.",
@@ -1547,15 +1466,14 @@
     "datasheetSearch": "USB-A-C-5GBPS-2M datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "PC/hub USB3 ── cáp 5 Gbps ── D405",
     "exampleExplain": "Camera có thể cần băng thông cao, tránh cáp kém chất lượng.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "bom-usb2-a-ext-1m",
     "code": "USB2-A-EXT-1M",
     "name": "Cáp nối dài USB 2.0 A đực–cái mềm, 1 m",
     "category": "Giắc nối & Dây dẫn",
-    "summary": "Nối dài USB cho hai camera ngón theo BOM. | RoTipBot UR3 V2.4: W4, W5; SL theo BOM: 2 (chưa kiểm kê).",
+    "summary": "Nối dài USB cho hai camera ngón theo BOM. | RoTipBot UR3 V2.4: W4, W5; SL theo BOM: 2.",
     "wiring": "Đấu nối giữa hub và camera; tránh ghép nhiều đoạn dài.",
     "limits": "USB 2.0, 1 m; kiểm tra suy hao, chất lượng và nguồn tới thiết bị.",
     "pinout": "USB-A đực ↔ USB-A cái.",
@@ -1564,15 +1482,14 @@
     "datasheetSearch": "USB2-A-EXT-1M datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "Hub ── cáp nối dài ── camera UVC",
     "exampleExplain": "Cáp nối dài không tăng băng thông hay công suất cấp.",
-    "qty": 2,
-    "stockStatus": "reference"
-  },
+    "qty": 2
+},
   {
     "id": "bom-eth-cat6-rj45-2m",
     "code": "ETH-CAT6-RJ45-2M",
     "name": "Cáp Ethernet Cat6 RJ45, 2 m",
     "category": "Giắc nối & Dây dẫn",
-    "summary": "Dây mạng đồng 4 cặp xoắn. | RoTipBot UR3 V2.4: W6; SL theo BOM: 1 (chưa kiểm kê).",
+    "summary": "Dây mạng đồng 4 cặp xoắn. | RoTipBot UR3 V2.4: W6; SL theo BOM: 1.",
     "wiring": "Nối các cổng mạng tương thích, tránh uốn gấp/chạy sát dây công suất.",
     "limits": "Cat6, 2 m theo BOM; tốc độ thực phụ thuộc hai cổng mạng.",
     "pinout": "Đầu RJ45 8 vị trí, cáp Ethernet chuẩn.",
@@ -1581,15 +1498,14 @@
     "datasheetSearch": "ETH-CAT6-RJ45-2M datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "PC ── Cat6 ── thiết bị mạng",
     "exampleExplain": "Truyền thông Ethernet có dây; không nhầm với UART hoặc giắc servo.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "bom-perfboard-9x15-2-54",
     "code": "PERFBOARD-9X15-2.54",
     "name": "Bo hàn lỗ 9 × 15 cm, bước 2,54 mm + header",
     "category": "Phụ kiện lắp ráp",
-    "summary": "Bo prototype để hàn mạch nguồn và mạch tín hiệu. | RoTipBot UR3 V2.4: VT1; SL theo BOM: 1 (chưa kiểm kê).",
+    "summary": "Bo prototype để hàn mạch nguồn và mạch tín hiệu. | RoTipBot UR3 V2.4: VT1; SL theo BOM: 1.",
     "wiring": "Kiểm tra các pad có nối nhau hay không, dùng dây đúng tiết diện thay vì chạy dòng lớn qua pad nhỏ.",
     "limits": "BOM 9×15 cm, pitch 2,54 mm; dòng cho phép phụ thuộc pad, dây dẫn và bố trí.",
     "pinout": "Lỗ hàn; header 2,54 mm; tùy board pad độc lập hoặc nối dải.",
@@ -1598,15 +1514,14 @@
     "datasheetSearch": "PERFBOARD-9X15-2.54 datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "Linh kiện ── pad bo lỗ ── dây nối ── header",
     "exampleExplain": "Dùng cho lắp mạch thử, không phải PCB đã thiết kế sẵn.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "bom-abs-box-250x200x100",
     "code": "ABS-BOX-250X200X100",
     "name": "Hộp điện ABS 250 × 200 × 100 mm + tấm gá cách điện",
     "category": "Phụ kiện lắp ráp",
-    "summary": "Vỏ bảo vệ và cố định cụm điện DC. | RoTipBot UR3 V2.4: VT2; SL theo BOM: 1 (chưa kiểm kê).",
+    "summary": "Vỏ bảo vệ và cố định cụm điện DC. | RoTipBot UR3 V2.4: VT2; SL theo BOM: 1.",
     "wiring": "Cố định module, tạo giảm lực kéo dây, tách phần nguồn công suất và tín hiệu, bảo đảm thoát nhiệt.",
     "limits": "Kích thước BOM 250×200×100 mm; IP, khả năng chống cháy và thông gió chưa chốt.",
     "pinout": "Không có chân điện; điểm gá và đường dẫn cáp tùy hộp.",
@@ -1615,15 +1530,14 @@
     "datasheetSearch": "ABS-BOX-250X200X100 datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "Hộp ABS: [nguồn DC] [cầu chì] [điều khiển]",
     "exampleExplain": "Vỏ hỗ trợ bảo vệ vật lý; không tự đảm bảo an toàn điện/chống cháy.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "bom-wire-silicone-16awg-rb",
     "code": "WIRE-SILICONE-16AWG-RB",
     "name": "Dây silicone 16 AWG đỏ/đen, mỗi màu 2 m",
     "category": "Giắc nối & Dây dẫn",
-    "summary": "Bộ dây cấp nguồn DC tiết diện 16 AWG. | RoTipBot UR3 V2.4: VT3; SL theo BOM: 1 (chưa kiểm kê).",
+    "summary": "Bộ dây cấp nguồn DC tiết diện 16 AWG. | RoTipBot UR3 V2.4: VT3; SL theo BOM: 1.",
     "wiring": "Dùng màu nhất quán cho +/−, kiểm tra sụt áp và phối hợp cầu chì; bấm đầu cos đúng cỡ.",
     "limits": "BOM 16 AWG, 2 m mỗi màu; dòng cho phép tùy lõi, cách điện, nhiệt và cách đi dây.",
     "pinout": "Hai dây rời đỏ và đen.",
@@ -1632,15 +1546,14 @@
     "datasheetSearch": "WIRE-SILICONE-16AWG-RB datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "Nguồn + ── dây đỏ ── tải +\nNguồn − ── dây đen ── tải −",
     "exampleExplain": "Dây to hơn giảm điện trở và sụt áp trên đường dòng lớn.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "bom-wire-24awg-5color",
     "code": "WIRE-24AWG-5COLOR",
     "name": "Dây tín hiệu 24 AWG, 5 màu, mỗi màu 2 m",
     "category": "Giắc nối & Dây dẫn",
-    "summary": "Bộ dây cho GPIO, UART và tín hiệu cảm biến. | RoTipBot UR3 V2.4: VT4; SL theo BOM: 1 (chưa kiểm kê).",
+    "summary": "Bộ dây cho GPIO, UART và tín hiệu cảm biến. | RoTipBot UR3 V2.4: VT4; SL theo BOM: 1.",
     "wiring": "Quy ước màu TX/RX/DATA/GND/tín hiệu; giữ dây ngắn và tránh nhiễu từ tải.",
     "limits": "BOM 24 AWG, 5 màu×2 m; kiểm tra định mức cách điện và dòng theo hãng.",
     "pinout": "Dây rời không có pinout.",
@@ -1649,15 +1562,14 @@
     "datasheetSearch": "WIRE-24AWG-5COLOR datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "MCU GPIO ── dây tín hiệu ── module\nGND ─────────────────── GND",
     "exampleExplain": "Không dùng như dây công suất servo nếu không chứng minh đủ định mức.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "bom-assembly-wiring-kit",
     "code": "ASSEMBLY-WIRING-KIT",
     "name": "Bộ đầu cos, ống co nhiệt, lưới bọc cáp, Velcro",
     "category": "Phụ kiện lắp ráp",
-    "summary": "Phụ kiện hoàn thiện dây điện và cố định bó cáp. | RoTipBot UR3 V2.4: VT5; SL theo BOM: 1 (chưa kiểm kê).",
+    "summary": "Phụ kiện hoàn thiện dây điện và cố định bó cáp. | RoTipBot UR3 V2.4: VT5; SL theo BOM: 1.",
     "wiring": "Bấm cos đúng dụng cụ, cách điện mối nối bằng co nhiệt phù hợp, cố định dây tránh kéo chân hàn.",
     "limits": "BOM một bộ; chọn đúng tiết diện dây, đầu nối và nhiệt độ sử dụng.",
     "pinout": "Không có pinout chung.",
@@ -1666,15 +1578,14 @@
     "datasheetSearch": "ASSEMBLY-WIRING-KIT datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "Dây ── đầu cos ── terminal\nMối nối ── ống co nhiệt",
     "exampleExplain": "Giảm nguy cơ lỏng mối nối hoặc chạm chập khi vận hành.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "bom-realsense-d405",
     "code": "REALSENSE-D405",
     "name": "Intel RealSense D405 camera RGB-D",
     "category": "Cảm biến & Module",
-    "summary": "Camera stereo chiều sâu tầm gần, RGB suy từ imager trái qua ISP, thích hợp gắp robot. | RoTipBot UR3 V2.4: CAM0; SL theo BOM: 1 (chưa kiểm kê).",
+    "summary": "Camera stereo chiều sâu tầm gần, RGB suy từ imager trái qua ISP, thích hợp gắp robot. | RoTipBot UR3 V2.4: CAM0; SL theo BOM: 1.",
     "wiring": "Nối qua cáp USB 3.x tốt đến PC/hub đủ nguồn; dùng librealsense để đọc depth và hiệu chuẩn.",
     "limits": "Phạm vi lý tưởng 7–50 cm theo hãng; giao tiếp USB 3.x, kiểm tra cấu hình độ phân giải/FPS trong SDK.",
     "pinout": "Cổng USB-C của camera.",
@@ -1683,15 +1594,14 @@
     "datasheetSearch": "",
     "example": "D405 ── USB 3.x ── PC / RealSense SDK",
     "exampleExplain": "Depth được xử lý trên camera; đặt vật trong vùng làm việc phù hợp.",
-    "qty": 1,
-    "stockStatus": "reference"
-  },
+    "qty": 1
+},
   {
     "id": "bom-ov5640-5mp-uvc-120",
     "code": "OV5640-5MP-UVC-120",
     "name": "OV5640 5 MP 120° + FPC 10 cm + bo USB UVC",
     "category": "Cảm biến & Module",
-    "summary": "Module camera ngón dùng cảm biến ảnh OV5640 và bo chuyển UVC. | RoTipBot UR3 V2.4: CAM1, CAM2; SL theo BOM: 2 (chưa kiểm kê).",
+    "summary": "Module camera ngón dùng cảm biến ảnh OV5640 và bo chuyển UVC. | RoTipBot UR3 V2.4: CAM1, CAM2; SL theo BOM: 2.",
     "wiring": "Cắm FPC đúng chiều vào bo USB UVC tương thích khi mất nguồn; cắm USB vào PC, thử camera trước khi tích hợp.",
     "limits": "Cảm biến 5 MP; 120° và FPC 10 cm là yêu cầu BOM, thông số phụ thuộc lens/module; xác nhận tương thích FPC, UVC, độ phân giải/FPS và USB trên bo thực.",
     "pinout": "FPC riêng của module, đầu USB ở bo UVC; không có pinout FPC chung đáng tin cậy nếu chưa chốt mã bo.",
@@ -1700,15 +1610,14 @@
     "datasheetSearch": "OmniVision OV5640 datasheet; datasheet bo UVC 5MP và lens 120° chính xác theo nhà cung cấp",
     "example": "OV5640 ── FPC ── bo UVC ── USB ── PC",
     "exampleExplain": "OV5640 không phải thiết bị USB trực tiếp; bo UVC chuyển giao tiếp cảm biến sang USB.",
-    "qty": 2,
-    "stockStatus": "reference"
-  },
+    "qty": 2
+},
   {
     "id": "bom-led-0603-red",
     "code": "LED-0603-RED",
     "name": "LED đỏ SMD 0603, 20 mA",
     "category": "LED & Quang điện",
-    "summary": "LED phát sáng màu đỏ cho vòng chiếu sáng cảm biến. | RoTipBot UR3 V2.4: DL1–DL3, DR1–DR3; SL theo BOM: 6 (chưa kiểm kê).",
+    "summary": "LED phát sáng màu đỏ cho vòng chiếu sáng cảm biến. | RoTipBot UR3 V2.4: DL1–DL3, DR1–DR3; SL theo BOM: 6.",
     "wiring": "Mỗi LED có điện trở 220 Ω nối tiếp, nhánh được MOSFET low-side điều khiển. Kiểm tra cực trước khi hàn.",
     "limits": "BOM 0603, dòng định mức 20 mA; VF, bước sóng, độ sáng và dòng làm việc phụ thuộc mã thực tế. Không mặc định chạy 20 mA.",
     "pinout": "Anode A và cathode K; dấu cực theo datasheet của mã mua.",
@@ -1717,15 +1626,14 @@
     "datasheetSearch": "LED-0603-RED datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "5V ──[220Ω]── A |>| K ── MOSFET ── GND",
     "exampleExplain": "Dòng gần đúng (5V−VF)/220Ω; màu khác nhau VF khác nhau, vì vậy dòng và độ sáng có thể khác.",
-    "qty": 6,
-    "stockStatus": "reference"
-  },
+    "qty": 6
+},
   {
     "id": "bom-led-0603-green",
     "code": "LED-0603-GREEN",
     "name": "LED lục SMD 0603, 20 mA",
     "category": "LED & Quang điện",
-    "summary": "LED phát sáng màu lục cho vòng chiếu sáng cảm biến. | RoTipBot UR3 V2.4: DL4–DL6, DR4–DR6; SL theo BOM: 6 (chưa kiểm kê).",
+    "summary": "LED phát sáng màu lục cho vòng chiếu sáng cảm biến. | RoTipBot UR3 V2.4: DL4–DL6, DR4–DR6; SL theo BOM: 6.",
     "wiring": "Mỗi LED có điện trở 220 Ω nối tiếp, nhánh được MOSFET low-side điều khiển. Kiểm tra cực trước khi hàn.",
     "limits": "BOM 0603, dòng định mức 20 mA; VF, bước sóng, độ sáng và dòng làm việc phụ thuộc mã thực tế. Không mặc định chạy 20 mA.",
     "pinout": "Anode A và cathode K; dấu cực theo datasheet của mã mua.",
@@ -1734,15 +1642,14 @@
     "datasheetSearch": "LED-0603-GREEN datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "5V ──[220Ω]── A |>| K ── MOSFET ── GND",
     "exampleExplain": "Dòng gần đúng (5V−VF)/220Ω; màu khác nhau VF khác nhau, vì vậy dòng và độ sáng có thể khác.",
-    "qty": 6,
-    "stockStatus": "reference"
-  },
+    "qty": 6
+},
   {
     "id": "bom-led-0603-blue",
     "code": "LED-0603-BLUE",
     "name": "LED lam SMD 0603, 20 mA",
     "category": "LED & Quang điện",
-    "summary": "LED phát sáng màu lam cho vòng chiếu sáng cảm biến. | RoTipBot UR3 V2.4: DL7–DL9, DR7–DR9; SL theo BOM: 6 (chưa kiểm kê).",
+    "summary": "LED phát sáng màu lam cho vòng chiếu sáng cảm biến. | RoTipBot UR3 V2.4: DL7–DL9, DR7–DR9; SL theo BOM: 6.",
     "wiring": "Mỗi LED có điện trở 220 Ω nối tiếp, nhánh được MOSFET low-side điều khiển. Kiểm tra cực trước khi hàn.",
     "limits": "BOM 0603, dòng định mức 20 mA; VF, bước sóng, độ sáng và dòng làm việc phụ thuộc mã thực tế. Không mặc định chạy 20 mA.",
     "pinout": "Anode A và cathode K; dấu cực theo datasheet của mã mua.",
@@ -1751,15 +1658,14 @@
     "datasheetSearch": "LED-0603-BLUE datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "5V ──[220Ω]── A |>| K ── MOSFET ── GND",
     "exampleExplain": "Dòng gần đúng (5V−VF)/220Ω; màu khác nhau VF khác nhau, vì vậy dòng và độ sáng có thể khác.",
-    "qty": 6,
-    "stockStatus": "reference"
-  },
+    "qty": 6
+},
   {
     "id": "bom-r0603-220r-1p-0-1w",
     "code": "R0603-220R-1P-0.1W",
     "name": "Điện trở SMD 0603, 220 Ω, 1%, 0,1 W",
     "category": "Điện trở",
-    "summary": "Điện trở hạn dòng riêng từng LED; khác mẫu 0805 220 Ω đã có. | RoTipBot UR3 V2.4: RL1–RL9, RR1–RR9; SL theo BOM: 18 (chưa kiểm kê).",
+    "summary": "Điện trở hạn dòng riêng từng LED; khác mẫu 0805 220 Ω đã có. | RoTipBot UR3 V2.4: RL1–RL9, RR1–RR9; SL theo BOM: 18.",
     "wiring": "Mỗi LED một điện trở nối tiếp; chọn footprint 0603 chuẩn kích thước linh kiện.",
     "limits": "220 Ω, 1%, 0,1 W theo BOM; kiểm tra derating và công suất I²R ở nhiệt độ làm việc.",
     "pinout": "Hai pad 0603, không phân cực.",
@@ -1768,9 +1674,8 @@
     "datasheetSearch": "R0603-220R-1P-0.1W datasheet / specification (chọn đúng nhà sản xuất và biến thể)",
     "example": "5V ──[220Ω]── LED ── MOSFET ── GND",
     "exampleExplain": "Điện trở xác định dòng LED; không dùng một R chung cho nhiều LED song song.",
-    "qty": 18,
-    "stockStatus": "reference"
-  }
+    "qty": 18
+}
 ]</script>
   <script>
   (() => {
@@ -1798,7 +1703,6 @@
       part.code = part.code || part.name;
       part.category = part.category || 'Khác';
       part.qty = safeQty(raw.qty);
-      part.stockStatus = raw.stockStatus === 'reference' ? 'reference' : 'verified';
       if (!/^https:\/\//i.test(part.datasheet)) part.datasheet = '';
       return part;
     }
@@ -1821,7 +1725,7 @@
     // số lượng người dùng đã sửa trong trình duyệt được giữ nguyên.
     const merged = new Map(seed.map(p => [p.id, p]));
     for (const p of stored) {
-      if (merged.has(p.id)) merged.set(p.id, { ...merged.get(p.id), qty:p.qty, stockStatus:p.stockStatus });
+      if (merged.has(p.id)) merged.set(p.id, { ...merged.get(p.id), qty:p.qty });
       else merged.set(p.id, p); // Giữ linh kiện đã tự thêm vào trình duyệt.
     }
     let items = [...merged.values()];
@@ -1850,8 +1754,7 @@
     }
     function redrawStats(counts) {
       $('statKinds').textContent = items.length.toLocaleString('vi-VN');
-      $('statQuantity').textContent = items.reduce((a,p) => a + (p.stockStatus === 'verified' ? p.qty : 0),0).toLocaleString('vi-VN');
-      $('statReference').textContent = items.filter(p => p.stockStatus === 'reference').length.toLocaleString('vi-VN');
+      $('statQuantity').textContent = items.reduce((a,p) => a + p.qty,0).toLocaleString('vi-VN');
       $('statCategories').textContent = Object.values(counts).filter(n => n > 0).length.toLocaleString('vi-VN');
       $('statCategoriesNote').textContent = `Trong ${categories().length} danh mục khả dụng`;
     }
@@ -1887,7 +1790,6 @@
       if (p.name !== p.code) titleWrap.append(node('p','part-name',p.name));
       header.append(titleWrap); card.append(header);
       card.append(node('span','tag',p.category));
-      if (p.stockStatus === 'reference') card.append(node('span','status-note','Chưa kiểm kê • Số lượng đang tạm tính'));
       card.append(node('p','desc',p.summary || 'Chưa có mô tả chức năng.'));
       line(card,'Cách mắc / lưu ý',p.wiring);
       line(card,'Giới hạn quan trọng',p.limits);
@@ -1899,7 +1801,7 @@
       } else if (p.datasheetSearch) {
         footer.append(node('span','sheet-missing',`Tra cứu: ${p.datasheetSearch}`));
       } else footer.append(node('span','sheet-missing','Chưa có link datasheet'));
-      const stock = node('label','stock');stock.append(document.createTextNode(p.stockStatus === 'reference' ? 'SL tạm tính' : 'Tồn kho'));
+      const stock = node('label','stock');stock.append(document.createTextNode('Số lượng'));
       const q = document.createElement('input');q.className='qty-input';q.type='number';q.min='0';q.max=String(MAX_QTY);q.step='1';q.value=String(p.qty);
       q.setAttribute('aria-label',`Số lượng tồn kho ${p.code}`);
       q.addEventListener('change', () => {
@@ -1911,15 +1813,6 @@
         if (!storageAvailable) announce('Trình duyệt không cho lưu localStorage. Hãy nhấn “Xuất HTML mới nhất” để giữ thay đổi.');
       });
       stock.append(q);footer.append(stock);card.append(footer);
-      const verify = node('label','stock-verify'+(p.stockStatus === 'verified' ? ' is-verified' : ''));
-      const v = document.createElement('input');v.type='checkbox';v.checked=p.stockStatus === 'verified';
-      v.setAttribute('aria-label',`Xác nhận đã kiểm kê ${p.code}`);
-      verify.append(v,document.createTextNode('Đã kiểm kê, có hàng / xác nhận số lượng'));
-      v.addEventListener('change',() => {
-        p.stockStatus = v.checked ? 'verified' : 'reference'; persist();render();
-        announce(`Đã chuyển “${p.code}” sang trạng thái ${v.checked ? 'đã kiểm kê' : 'chưa kiểm kê'}.`);
-      });
-      card.append(verify);
       const details = node('details','circuit');details.append(node('summary','','▣ Xem sơ đồ mạch ví dụ'));
       const body = node('div','circuit-body');
       if (p.example) body.append(node('pre','',p.example));
